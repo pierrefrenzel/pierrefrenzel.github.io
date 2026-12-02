@@ -1,0 +1,107 @@
+{
+ "course": [
+  {
+   "src": "sport/course/1.webp",
+   "w": 968,
+   "h": 739,
+   "alt": "Béziers Urban Trail, devant la cathédrale"
+  },
+  {
+   "src": "sport/course/2.webp",
+   "w": 787,
+   "h": 1400,
+   "alt": "Béziers Urban Trail 2025"
+  },
+  {
+   "src": "sport/course/3.webp",
+   "w": 1280,
+   "h": 720,
+   "alt": "Avec l’IUT de Béziers"
+  },
+  {
+   "src": "sport/course/4.webp",
+   "w": 1400,
+   "h": 788,
+   "alt": "Avec notre professeur de gestion de projet"
+  },
+  {
+   "src": "sport/course/5.webp",
+   "w": 1050,
+   "h": 1400,
+   "alt": "Départ du semi-marathon de Montpellier"
+  },
+  {
+   "src": "sport/course/6.webp",
+   "w": 787,
+   "h": 1400,
+   "alt": "Arrivée du semi-marathon, 1 h 58"
+  },
+  {
+   "src": "sport/course/7.webp",
+   "w": 1050,
+   "h": 1400,
+   "alt": "Entraînement sur piste, de nuit"
+  }
+ ],
+ "natation": [
+  {
+   "src": "sport/natation/1.webp",
+   "w": 768,
+   "h": 1024,
+   "alt": "En mer"
+  },
+  {
+   "src": "sport/natation/2.webp",
+   "w": 995,
+   "h": 1088,
+   "alt": "Entraînement de secourisme sur la plage"
+  },
+  {
+   "src": "sport/natation/3.webp",
+   "w": 1400,
+   "h": 1050,
+   "alt": "Stage sur la plage de Vendres"
+  },
+  {
+   "src": "sport/natation/4.webp",
+   "w": 828,
+   "h": 722,
+   "alt": "Formation BNSSA avec la Croix Blanche de Béziers"
+  },
+  {
+   "src": "sport/natation/5.webp",
+   "w": 1050,
+   "h": 1400,
+   "alt": "La piscine"
+  },
+  {
+   "src": "sport/natation/6.webp",
+   "w": 1400,
+   "h": 1050,
+   "alt": "Une palme dédicacée par mes amis nageurs"
+  }
+ ],
+ "escalade": [
+  {
+   "src": "sport/escalade/1.webp",
+   "w": 787,
+   "h": 1400,
+   "alt": "La salle d’escalade"
+  },
+  {
+   "src": "sport/escalade/2.webp",
+   "w": 787,
+   "h": 1400,
+   "alt": "Les blocs"
+  }
+ ],
+ "musculation": [
+  {
+   "src": "sport/musculation/1.webp",
+   "w": 1400,
+   "h": 1050,
+   "alt": "La salle"
+  }
+ ],
+ "course_video_poster": "sport/course/salagou-poster.webp"
+}

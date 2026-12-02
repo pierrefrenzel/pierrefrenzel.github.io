@@ -1,0 +1,641 @@
+{
+ "stage-buissonnets": {
+  "images": [
+   {
+    "src": "projects/stage-buissonnets/img1.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Avant : supports hétérogènes et identité visuelle fragmentée"
+   },
+   {
+    "src": "projects/stage-buissonnets/img2.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Les croquis de la recherche du logo"
+   },
+   {
+    "src": "projects/stage-buissonnets/img3.webp",
+    "w": 283,
+    "h": 392,
+    "alt": "Le nouveau logotype des Buissonnets"
+   },
+   {
+    "src": "projects/stage-buissonnets/img4.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Le nouveau logo, décliné"
+   },
+   {
+    "src": "projects/stage-buissonnets/img5.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Charte graphique"
+   },
+   {
+    "src": "projects/stage-buissonnets/img6.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Flyer des journées portes ouvertes"
+   },
+   {
+    "src": "projects/stage-buissonnets/img7.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Plaquette du collège (3 pages)"
+   },
+   {
+    "src": "projects/stage-buissonnets/img8.webp",
+    "w": 650,
+    "h": 907,
+    "alt": "Plaquette du collège : couverture"
+   },
+   {
+    "src": "projects/stage-buissonnets/img9.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Plaquette du lycée (4 pages)"
+   },
+   {
+    "src": "projects/stage-buissonnets/img10.webp",
+    "w": 633,
+    "h": 896,
+    "alt": "Plaquette du lycée : couverture"
+   },
+   {
+    "src": "projects/stage-buissonnets/img11.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Catalogue des formations refait de zéro"
+   },
+   {
+    "src": "projects/stage-buissonnets/img12.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Flyer général de l’établissement"
+   },
+   {
+    "src": "projects/stage-buissonnets/img13.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Bannières des formations"
+   },
+   {
+    "src": "projects/stage-buissonnets/img14.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Refonte du site WordPress"
+   },
+   {
+    "src": "projects/stage-buissonnets/img15.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Optimisation des images et extensions SEO"
+   }
+  ],
+  "posters": {
+   "taxe": "projects/stage-buissonnets/poster-taxe.webp"
+  },
+  "thumb": "projects/stage-buissonnets/thumb.webp"
+ },
+ "marathon-gumover": {
+  "images": [],
+  "posters": {
+   "tuto": "projects/marathon-gumover/poster-tuto.webp",
+   "interview": "projects/marathon-gumover/poster-interview.webp"
+  },
+  "thumb": "projects/marathon-gumover/thumb.webp"
+ },
+ "broll-perroquet": {
+  "images": [
+   {
+    "src": "projects/broll-perroquet/img1.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Le cocktail Perroquet, plan du B-Roll"
+   },
+   {
+    "src": "projects/broll-perroquet/img2.webp",
+    "w": 1600,
+    "h": 1200,
+    "alt": "Le décor et l’éclairage avant le tournage"
+   },
+   {
+    "src": "projects/broll-perroquet/img3.webp",
+    "w": 900,
+    "h": 1600,
+    "alt": "Retour caméra : V-Log, f/2.8, ISO 400"
+   },
+   {
+    "src": "projects/broll-perroquet/img4.webp",
+    "w": 1600,
+    "h": 1200,
+    "alt": "Mise en place de l’éclairage"
+   },
+   {
+    "src": "projects/broll-perroquet/img5.webp",
+    "w": 1200,
+    "h": 1600,
+    "alt": "Tournage en salle à l’IUT"
+   },
+   {
+    "src": "projects/broll-perroquet/img6.webp",
+    "w": 1200,
+    "h": 1600,
+    "alt": "Machine à fumée pour l’ambiance"
+   },
+   {
+    "src": "projects/broll-perroquet/img7.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Montage sous Premiere Pro"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/broll-perroquet/thumb.webp"
+ },
+ "pub-montre": {
+  "images": [
+   {
+    "src": "projects/pub-montre/img1.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Tournage en salle de sport"
+   },
+   {
+    "src": "projects/pub-montre/img2.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Plan de la montre en studio"
+   },
+   {
+    "src": "projects/pub-montre/img3.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Storyboard en images"
+   },
+   {
+    "src": "projects/pub-montre/img4.webp",
+    "w": 800,
+    "h": 598,
+    "alt": "Storyboard dessiné"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/pub-montre/thumb.webp"
+ },
+ "kill-bill": {
+  "images": [
+   {
+    "src": "projects/kill-bill/img1.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Moodboard Kill Bill"
+   }
+  ],
+  "posters": {
+   "intro": "projects/kill-bill/poster-intro.webp"
+  },
+  "thumb": "projects/kill-bill/thumb.webp"
+ },
+ "paysage-sonore": {
+  "images": [
+   {
+    "src": "projects/paysage-sonore/img1.webp",
+    "w": 1429,
+    "h": 661,
+    "alt": "Montage son sous Premiere Pro"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/paysage-sonore/thumb.webp"
+ },
+ "interview": {
+  "images": [],
+  "posters": {},
+  "thumb": "projects/interview/thumb.webp"
+ },
+ "figma-kore": {
+  "images": [
+   {
+    "src": "projects/figma-kore/img1.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Accueil"
+   },
+   {
+    "src": "projects/figma-kore/img2.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Actualités gaming (API)"
+   },
+   {
+    "src": "projects/figma-kore/img3.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Calendrier e-sport"
+   },
+   {
+    "src": "projects/figma-kore/img4.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Profil et favoris"
+   },
+   {
+    "src": "projects/figma-kore/img5.webp",
+    "w": 777,
+    "h": 834,
+    "alt": "Maquettes Figma"
+   },
+   {
+    "src": "projects/figma-kore/img6.webp",
+    "w": 879,
+    "h": 837,
+    "alt": "Prototype Figma"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/figma-kore/thumb.webp"
+ },
+ "figma-cegep": {
+  "images": [
+   {
+    "src": "projects/figma-cegep/img1.webp",
+    "w": 1101,
+    "h": 458,
+    "alt": "Veille graphique"
+   },
+   {
+    "src": "projects/figma-cegep/img2.webp",
+    "w": 922,
+    "h": 765,
+    "alt": "Wireframe UX"
+   },
+   {
+    "src": "projects/figma-cegep/img3.webp",
+    "w": 381,
+    "h": 786,
+    "alt": "Wireframe UI"
+   },
+   {
+    "src": "projects/figma-cegep/img4.webp",
+    "w": 833,
+    "h": 849,
+    "alt": "Bibliothèque de composants"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/figma-cegep/thumb.webp"
+ },
+ "figma-lucide": {
+  "images": [
+   {
+    "src": "projects/figma-lucide/img1.webp",
+    "w": 990,
+    "h": 657,
+    "alt": "Arborescence UX et écrans"
+   },
+   {
+    "src": "projects/figma-lucide/img2.webp",
+    "w": 818,
+    "h": 705,
+    "alt": "Composants et prototype"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/figma-lucide/thumb.webp"
+ },
+ "phaserverse": {
+  "images": [
+   {
+    "src": "projects/phaserverse/img1.webp",
+    "w": 880,
+    "h": 657,
+    "alt": "PhaserVerse en jeu"
+   },
+   {
+    "src": "projects/phaserverse/img2.webp",
+    "w": 879,
+    "h": 657,
+    "alt": "PhaserVerse en jeu"
+   },
+   {
+    "src": "projects/phaserverse/img3.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Menu principal"
+   },
+   {
+    "src": "projects/phaserverse/img4.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Carte de sélection des niveaux"
+   },
+   {
+    "src": "projects/phaserverse/img5.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Menu des options"
+   }
+  ],
+  "posters": {
+   "phaserverse": "projects/phaserverse/poster-phaserverse.webp"
+  },
+  "thumb": "projects/phaserverse/thumb.webp"
+ },
+ "trench-hero": {
+  "images": [
+   {
+    "src": "projects/trench-hero/img1.webp",
+    "w": 1200,
+    "h": 1600,
+    "alt": "Trench Hero sur la borne d’arcade Planète MMI"
+   },
+   {
+    "src": "projects/trench-hero/img2.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Choix d’un bonus entre deux vagues"
+   },
+   {
+    "src": "projects/trench-hero/img3.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Combat en vue du dessus"
+   },
+   {
+    "src": "projects/trench-hero/img4.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Niveau 2, vague 1/5"
+   },
+   {
+    "src": "projects/trench-hero/img5.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Niveau 3 : le major allemand"
+   },
+   {
+    "src": "projects/trench-hero/img6.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Images du jeu"
+   }
+  ],
+  "posters": {
+   "trench-hero": "projects/trench-hero/poster-trench-hero.webp"
+  },
+  "thumb": "projects/trench-hero/thumb.webp"
+ },
+ "je-filme-ma-formation": {
+  "images": [
+   {
+    "src": "projects/je-filme-ma-formation/img1.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Concours « Je filme ma formation » 2025"
+   },
+   {
+    "src": "projects/je-filme-ma-formation/img2.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Le montage"
+   },
+   {
+    "src": "projects/je-filme-ma-formation/img3.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Tournage sur fond vert"
+   },
+   {
+    "src": "projects/je-filme-ma-formation/img4.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "« Bienvenue en MMI »"
+   }
+  ],
+  "posters": {
+   "film": "projects/je-filme-ma-formation/poster-film.webp"
+  },
+  "thumb": "projects/je-filme-ma-formation/thumb.webp"
+ },
+ "wordpress-mythologie": {
+  "images": [
+   {
+    "src": "projects/wordpress-mythologie/img1.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Page d’accueil du site"
+   },
+   {
+    "src": "projects/wordpress-mythologie/img2.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Le Panthéon : articles par catégorie"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/wordpress-mythologie/thumb.webp"
+ },
+ "vr-spatiale": {
+  "images": [
+   {
+    "src": "projects/vr-spatiale/img1.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Score, temps et combo en jeu"
+   }
+  ],
+  "posters": {
+   "vr": "projects/vr-spatiale/poster-vr.webp"
+  },
+  "thumb": "projects/vr-spatiale/thumb.webp"
+ },
+ "affiche-vr": {
+  "images": [
+   {
+    "src": "projects/affiche-vr/img1.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "L’affiche scannée avec un téléphone"
+   },
+   {
+    "src": "projects/affiche-vr/img2.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Le « Musée des filières » en 3D"
+   },
+   {
+    "src": "projects/affiche-vr/img3.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "Un élément cliquable de l’affiche"
+   },
+   {
+    "src": "projects/affiche-vr/img4.webp",
+    "w": 1131,
+    "h": 1600,
+    "alt": "L’affiche finale"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/affiche-vr/thumb.webp"
+ },
+ "optimisation-web": {
+  "images": [
+   {
+    "src": "projects/optimisation-web/img1.webp",
+    "w": 1077,
+    "h": 1521,
+    "alt": "Avant optimisation, puis après correction du script"
+   },
+   {
+    "src": "projects/optimisation-web/img2.webp",
+    "w": 1077,
+    "h": 1521,
+    "alt": "Après optimisation des images et du CSS"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/optimisation-web/thumb.webp"
+ },
+ "europe-2100": {
+  "images": [
+   {
+    "src": "projects/europe-2100/img1.webp",
+    "w": 1600,
+    "h": 1200,
+    "alt": "Le plateau de jeu"
+   },
+   {
+    "src": "projects/europe-2100/img2.webp",
+    "w": 867,
+    "h": 672,
+    "alt": "La carte de l’Europe en 2100"
+   },
+   {
+    "src": "projects/europe-2100/img3.webp",
+    "w": 745,
+    "h": 1040,
+    "alt": "Carte de bloc : République Nationale Souveraine"
+   },
+   {
+    "src": "projects/europe-2100/img4.webp",
+    "w": 745,
+    "h": 1040,
+    "alt": "Carte de bloc : Scandinavie"
+   },
+   {
+    "src": "projects/europe-2100/img5.webp",
+    "w": 992,
+    "h": 1404,
+    "alt": "Livret de règles (A2)"
+   }
+  ],
+  "posters": {
+   "presentation": "projects/europe-2100/poster-presentation.webp"
+  },
+  "thumb": "projects/europe-2100/thumb.webp"
+ },
+ "palmarosa": {
+  "images": [
+   {
+    "src": "projects/palmarosa/img1.webp",
+    "w": 910,
+    "h": 1287,
+    "alt": "Couverture du dossier"
+   },
+   {
+    "src": "projects/palmarosa/img2.webp",
+    "w": 910,
+    "h": 1287,
+    "alt": "Analyse SWOT"
+   },
+   {
+    "src": "projects/palmarosa/img3.webp",
+    "w": 910,
+    "h": 1287,
+    "alt": "Palma Quest, expérience « phygitale »"
+   },
+   {
+    "src": "projects/palmarosa/img4.webp",
+    "w": 910,
+    "h": 1287,
+    "alt": "Annexes : affiches proposées"
+   },
+   {
+    "src": "projects/palmarosa/img5.webp",
+    "w": 910,
+    "h": 1287,
+    "alt": "Annexes : maquette du site"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/palmarosa/thumb.webp"
+ },
+ "pate-en-croute": {
+  "images": [
+   {
+    "src": "projects/pate-en-croute/img1.webp",
+    "w": 468,
+    "h": 662,
+    "alt": "Affiche A3"
+   },
+   {
+    "src": "projects/pate-en-croute/img2.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Moodboard : ambiance et typographie"
+   },
+   {
+    "src": "projects/pate-en-croute/img3.webp",
+    "w": 1600,
+    "h": 900,
+    "alt": "Moodboard : visuels, citations, palette"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/pate-en-croute/thumb.webp"
+ },
+ "email-diamant": {
+  "images": [
+   {
+    "src": "projects/email-diamant/img1.webp",
+    "w": 724,
+    "h": 1024,
+    "alt": "L’affiche finale"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/email-diamant/thumb.webp"
+ },
+ "rock-en-seine": {
+  "images": [
+   {
+    "src": "projects/rock-en-seine/img1.webp",
+    "w": 698,
+    "h": 1024,
+    "alt": "L’affiche « Paname on the beach »"
+   },
+   {
+    "src": "projects/rock-en-seine/img2.webp",
+    "w": 1024,
+    "h": 717,
+    "alt": "Le dépliant trois volets"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/rock-en-seine/thumb.webp"
+ },
+ "monde-onirique": {
+  "images": [
+   {
+    "src": "projects/monde-onirique/img1.webp",
+    "w": 724,
+    "h": 1024,
+    "alt": "Le résultat final"
+   }
+  ],
+  "posters": {},
+  "thumb": "projects/monde-onirique/thumb.webp"
+ }
+}

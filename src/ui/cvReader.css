@@ -1,0 +1,8 @@
+.cvr { position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column; align-items: center; background: rgba(10,8,7,0.82); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; font-family: 'Inter', system-ui, sans-serif; }
+.cvr.is-on { opacity: 1; pointer-events: auto; }
+.cvr__scroll { flex: 1; min-height: 0; width: 100%; overflow: auto; overscroll-behavior: contain; display: flex; padding: 16px; }
+.cvr__scroll img { margin: auto; height: 100%; width: auto; max-width: 100%; object-fit: contain; border-radius: 3px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); cursor: zoom-in; background: #fff; }
+.cvr__scroll.is-zoom img { height: auto; width: max(100%, 1500px); max-width: none; cursor: zoom-out; }
+.cvr__bar { flex: none; display: flex; gap: 10px; padding: 10px 16px 14px; }
+.cvr__bar button, .cvr__bar a { padding: 9px 16px; border: 0; border-radius: 999px; background: #f4f1ec; color: #1c1816; font: 600 13px 'Inter', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.cvr__bar button:hover, .cvr__bar a:hover { background: #fff; }

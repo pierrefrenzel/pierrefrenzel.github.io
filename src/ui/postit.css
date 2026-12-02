@@ -1,0 +1,32 @@
+/* Note : carré proche d'un vrai post-it. Tout est dérivé de --s (côté), borné par la fenêtre :
+   largeur ET hauteur du viewport comptent, la note reste entière sur mobile comme sur grand écran. */
+.note-back {
+  --s: clamp(236px, min(88vw, 66vh, 500px), 500px);
+  position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; opacity: 0; background: rgba(12, 12, 16, 0.5); perspective: 900px;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+@supports (height: 100dvh) { .note-back { --s: clamp(236px, min(88vw, 66dvh, 500px), 500px); } }
+
+.note {
+  width: var(--s); height: var(--s); box-sizing: border-box; padding: calc(var(--s) * 0.07);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: calc(var(--s) * 0.06); text-align: center;
+  background: linear-gradient(160deg, #fff3a8, #ffe980); color: #3a3320; border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 24px 50px rgba(0, 0, 0, 0.35);
+  font-family: 'Segoe Print', 'Bradley Hand', 'Caveat', 'Comic Sans MS', 'Marker Felt', cursive;
+}
+.note p { margin: 0; text-wrap: balance; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
+.note__title { font-size: calc(var(--s) * 0.088); line-height: 1.22; font-weight: 700; }
+.note__dates { font-size: calc(var(--s) * 0.05); line-height: 1.3; }
+
+/* Croix de fermeture : en haut à droite de la note, comme une fenêtre. Zone cliquable 40 px, croix discrète. */
+.note { position: relative; }
+.note__x {
+  position: absolute; top: calc(var(--s) * 0.012); right: calc(var(--s) * 0.012); width: 40px; height: 40px;
+  display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: rgba(58, 51, 32, 0.5);
+  cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s, background 0.2s, color 0.2s;
+}
+.note__x.is-on { opacity: 1; pointer-events: auto; }
+.note__x:hover, .note__x:focus-visible { background: rgba(58, 51, 32, 0.1); color: #3a3320; outline: none; }
+
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px); z-index: 25; padding: 10px 18px; border-radius: 999px; background: rgba(24,24,27,.88); color: #f4f4f5; font-size: .85rem; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; max-width: calc(100vw - 32px); }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
