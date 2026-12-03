@@ -12,7 +12,7 @@ export const CONTACT_INFO = {
   linkedin: 'https://www.linkedin.com/in/pierre-frenzel-4b0921292/',
 }
 
-export const INTERNSHIP = 'du 2 février au 24 avril 2027'
+export const INTERNSHIP = 'du 1er février au 23 avril 2027'
 
 export const WHAT = [
   { t: 'Web', d: 'Maquettes, intégration, API', c: 'sky' },
