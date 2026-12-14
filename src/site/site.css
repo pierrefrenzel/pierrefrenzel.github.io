@@ -336,12 +336,6 @@ html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
 .jr__plane svg { display: block; width: 100%; fill: var(--cream); stroke: var(--forest); stroke-width: 2; stroke-linejoin: round; }
 .jr__sky { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
 .jr__trail { fill: none; stroke: var(--forest); stroke-width: 2.5; stroke-dasharray: 0 99999; opacity: 0; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-.jr__rail { display: none; }
 .journey.is-pinned { height: 100svh; min-height: 560px; padding: 70px 0 74px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 0; }
 .journey.is-pinned .jr__scroller { overflow: visible; padding-bottom: 8px; }
 .journey.is-pinned .jr__plane, .journey.is-pinned .jr__sky { display: block; }
-.journey.is-pinned .jr__rail { display: block; position: absolute; left: clamp(16px, 4vw, 64px); right: clamp(16px, 4vw, 64px); bottom: clamp(40px, 7vh, 70px); height: clamp(60px, 11vh, 110px); }
-.jr__rail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.jr__path, .jr__done { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.jr__path { stroke: var(--forest); stroke-width: 2; stroke-dasharray: 2 7; opacity: 0.45; }
-.jr__done { stroke: var(--forest); stroke-width: 4; stroke-dasharray: 0 99999; }

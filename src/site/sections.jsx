@@ -132,8 +132,6 @@ export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
 const Leaf = ({ className }) => <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2 4 2-1-.5 5 3.5-2-1 4 4-1-2 4 2 1-9 2v5h-2v-5l-9-2 2-1-2-4 4 1-1-4 3.5 2L8 4l2 1z" /></svg>
 // Avion de ligne vu du dessus, nez vers le haut.
 const Plane = () => <svg viewBox="0 0 60 64" aria-hidden="true"><path d="M30 2c2.6 0 4 3 4 7v13l23 13v6l-23-6v12l7 5v5l-11-3-11 3v-5l7-5V35L3 41v-6l23-13V9c0-4 1.4-7 4-7z" /></svg>
-// Ligne descendante suivie par la boule (repère 1000 × 100).
-const RAIL = 'M0 8 C120 8 170 30 300 34 S520 46 640 62 S860 92 1000 92'
 
 export function Journey() {
   const ref = useRef(null)
@@ -148,25 +146,6 @@ export function Journey() {
       const len = () => dist() * 1.8 + innerHeight * 0.6
       const trig = { trigger: root, start: 'top top', end: () => `+=${len()}`, invalidateOnRefresh: true }
       const move = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { ...trig, pin: true, scrub: 0.8, anticipatePin: 1 } })
-
-      // Ligne descendante qui se trace avec la progression.
-      const rail = root.querySelector('.jr__rail'), path = rail.querySelector('.jr__path'), done = rail.querySelector('.jr__done')
-      const total = path.getTotalLength()
-      // Avec vector-effect, les pointillés se comptent en pixels écran : longueurs mesurées en pixels.
-      const pxLen = (t, sx, sy) => {
-        let px = 0
-        for (let i = 1; i <= 60; i++) { const a = path.getPointAtLength(total * t * (i - 1) / 60), b = path.getPointAtLength(total * t * i / 60); px += Math.hypot((b.x - a.x) * sx, (b.y - a.y) * sy) }
-        return px
-      }
-      const place = (t) => {
-        const r = rail.getBoundingClientRect(), sx = r.width / 1000, sy = r.height / 100
-        const px = pxLen(t, sx, sy), full = pxLen(1, sx, sy)
-        done.style.strokeDasharray = `${full} ${full}`
-        done.style.strokeDashoffset = String(full - px)
-      }
-      const roll = { t: 0 }
-      place(0)
-      gsap.to(roll, { t: 1, ease: 'none', onUpdate: () => place(roll.t), scrollTrigger: { ...trig, scrub: 0.8 } })
 
       // Avion qui traverse la section en diagonale pendant l'étape du Canada.
       const plane = root.querySelector('.jr__plane'), trail = root.querySelector('.jr__trail')
@@ -215,12 +194,6 @@ export function Journey() {
             </li>
           ))}
         </ol>
-      </div>
-      <div className="jr__rail" aria-hidden="true">
-        <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
-          <path className="jr__path" d={RAIL} />
-          <path className="jr__done" d={RAIL} />
-        </svg>
       </div>
     </section>
   )
