@@ -14,7 +14,7 @@
 html, body {
   margin: 0;
   min-height: 100%;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Manrope', system-ui, sans-serif;
   /* Fond provisoire visible par les fenêtres (l'extérieur sera construit plus tard). */
   background: linear-gradient(#bcd7f0, #eaf2f8) fixed;
   overscroll-behavior: none;

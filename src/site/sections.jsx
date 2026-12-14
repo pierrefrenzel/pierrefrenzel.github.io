@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from '../utils/gsap'
 import { BezierEditor, CodeWindow, Keyframes, Timeline, Wireframe } from './widgets'
-import { CONTACT_INFO, GITHUB, INTERESTS, INTERNSHIP, JOURNEY, LANGS } from './data'
+import { CONTACT_INFO, GITHUB, BREVETS, INTERESTS, INTERNSHIP, JOURNEY, LANGS } from './data'
 import { CATEGORIES, CATEGORY_LABEL, PROJECTS } from '../data/projects'
 
 const BASE = import.meta.env.BASE_URL
@@ -38,37 +38,107 @@ const SKILLS = [
 ]
 
 
-export function Skills({ onOpen, onTour, onPrefetch, compact }) {
+const Lamp = () => (
+  <svg viewBox="0 0 100 130" aria-hidden="true">
+    <ellipse cx="34" cy="124" rx="26" ry="5" className="lamp__base" />
+    <path d="M34 120 L44 62 L70 30" className="lamp__arm" />
+    <path d="M56 22 L90 38 L82 62 L46 44 Z" className="lamp__shade" />
+    <circle cx="68" cy="52" r="5" className="lamp__bulb" />
+  </svg>
+)
+const Plant = () => (
+  <svg viewBox="0 0 80 110" aria-hidden="true">
+    <g className="plant__leaves">
+      <path d="M40 70 C20 62 10 40 16 14 C34 22 44 44 40 70Z" className="leaf a" />
+      <path d="M40 70 C52 52 66 40 70 18 C50 20 36 44 40 70Z" className="leaf b" />
+      <path d="M40 72 C38 50 40 30 40 6 C52 24 52 52 40 72Z" className="leaf c" />
+    </g>
+    <path d="M18 72 H62 L56 106 H24 Z" className="pot" />
+  </svg>
+)
+const Frame = () => (
+  <svg viewBox="0 0 90 70" aria-hidden="true">
+    <rect x="2" y="2" width="86" height="66" rx="3" className="fr__o" />
+    <rect x="9" y="9" width="72" height="52" className="fr__i" />
+    <circle cx="62" cy="26" r="9" className="fr__sun" />
+    <path d="M9 61 L32 32 L48 50 L60 40 L81 61Z" className="fr__hill" />
+  </svg>
+)
+const Vase = () => (
+  <svg viewBox="0 0 50 100" aria-hidden="true">
+    <path d="M18 4 H32 V30 C48 44 50 98 25 98 C0 98 2 44 18 30Z" className="vase" />
+  </svg>
+)
+const Cube = () => (
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M32 4 L58 18 V46 L32 60 L6 46 V18Z" className="cube__a" />
+    <path d="M32 32 L6 18 M32 32 L58 18 M32 32 V60" className="cube__b" />
+  </svg>
+)
+
+const BOOKS = [
+  { cls: 'b1', h: 224, w: 64 },
+  { cls: 'b2', h: 190, w: 56 },
+  { cls: 'b3', h: 236, w: 60 },
+  { cls: 'b4', h: 204, w: 68 },
+]
+
+// Bibliothèque : chaque livre est un domaine de compétences. Une lampe à allumer, une plante, des livres qui renvoient vers le reste du site.
+export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
   const [on, setOn] = useState(0)
+  const [lit, setLit] = useState(false)
+  const [sway, setSway] = useState(false)
   const ref = useRef(null)
   useAnimations(ref)
+  const s = SKILLS[on]
   return (
-    <section id="savoir-faire" className="skills" ref={ref} aria-labelledby="sk-h">
+    <section id="savoir-faire" className={`skills${lit ? ' is-lit' : ''}`} ref={ref} aria-labelledby="sk-h">
       <div className="wrap-x">
-        <h2 id="sk-h" className="sk__h"><Chars text="Ce que je sais faire" /></h2>
-        <p className="sk__lead" data-a="rise">Plutôt que d’aligner des logos, voilà ce que ça donne.</p>
-        <ul className="sk__list">
-          {SKILLS.map((s, i) => (
-            <li key={s.k} className={`sk__row${on === i ? ' is-on' : ''}`} onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(i)}>
-              <button className="sk__head" aria-expanded={on === i} onClick={() => setOn(i)} onFocus={() => setOn(i)}>
-                <span className="sk__n" aria-hidden="true">0{i + 1}</span>
-                <span className="sk__k">{s.k}</span>
+        <h2 id="sk-h" className="sk__h">Ce que je sais faire</h2>
+        <p className="sk__lead">Quatre livres, quatre façons de travailler. Ouvre-en un, et allume la lampe si tu veux y voir plus clair.</p>
+        <div className="sk__stage">
+          <div className="shelf">
+            <div className="shelf__row shelf__row--1">
+              <button className={`lamp${lit ? ' is-on' : ''}`} role="switch" aria-checked={lit} aria-label="Allumer la lampe" onClick={() => setLit(!lit)}>
+                <Lamp />
+                {!lit && <span className="lamp__hint">Allume-moi</span>}
               </button>
-              <div className="sk__panel">
-                <div className="sk__inner">
-                  <div className="sk__demo">{s.demo}</div>
-                  <div className="sk__info">
-                    <p>{s.d}</p>
-                    <ul className="sk__tools">{s.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-                    <p className="sk__pl">Dans mes projets</p>
-                    <ul className="sk__proofs">{s.proofs.map((id) => <li key={id}><button onClick={() => onOpen(id)}>{SHORT[id] || byId(id).title.split('—')[0].trim()} ↗</button></li>)}</ul>
-                    {s.tour && !compact && <button className="btn btn--lime" onClick={onTour} onPointerEnter={onPrefetch} onFocus={onPrefetch}>Visiter mon bureau en 3D</button>}
-                  </div>
-                </div>
+              <div className="deco deco--frame"><Frame /></div>
+              <button className={`plant${sway ? ' is-sway' : ''}`} aria-label="Plante : un petit coup de vent" onClick={() => { setSway(false); requestAnimationFrame(() => setSway(true)) }} onAnimationEnd={() => setSway(false)}>
+                <Plant />
+              </button>
+            </div>
+            <div className="shelf__row shelf__row--2" role="group" aria-label="Domaines de compétences">
+              {SKILLS.map((k, i) => (
+                <button key={k.k} className={`book ${BOOKS[i].cls}${on === i ? ' is-out' : ''}`} style={{ height: BOOKS[i].h, width: BOOKS[i].w }} aria-pressed={on === i} aria-label={k.k} onClick={() => setOn(i)}>
+                  <span className="book__t" aria-hidden="true">{k.k}</span>
+                </button>
+              ))}
+            </div>
+            <div className="shelf__row shelf__row--3">
+              <div className="flat">
+                <button className="flatbook flatbook--a" onClick={go('projets')}>Projets ↗</button>
+                <button className="flatbook flatbook--b" onClick={go('contact')}>Contact ↗</button>
               </div>
-            </li>
-          ))}
-        </ul>
+              <div className="deco deco--vase"><Vase /></div>
+              {!compact && (
+                <button className="cube3d" onClick={onTour} onPointerEnter={onPrefetch} onFocus={onPrefetch} aria-label="Visiter mon bureau en 3D">
+                  <Cube /><span>Bureau 3D</span>
+                </button>
+              )}
+            </div>
+            <div className="shelf__dark" aria-hidden="true" />
+            <div className="shelf__glow" aria-hidden="true" />
+          </div>
+          <article className="sk__panel" key={s.k} aria-live="polite">
+            <h3 className="sk__k">{s.k}</h3>
+            <p className="sk__d">{s.d}</p>
+            <div className="sk__demo">{s.demo}</div>
+            <ul className="sk__tools">{s.tools.map((t) => <li key={t}>{t}</li>)}</ul>
+            <p className="sk__pl">Dans mes projets</p>
+            <ul className="sk__proofs">{s.proofs.map((id) => <li key={id}><button onClick={() => onOpen(id)}>{SHORT[id] || byId(id).title.split('—')[0].trim()} ↗</button></li>)}</ul>
+          </article>
+        </div>
       </div>
     </section>
   )
@@ -122,10 +192,15 @@ export function About() {
             <p>Je bidouille des jeux vidéo, de la 3D, de la photo, de la vidéo et je fais voler un drone FPV. Ce sont des passions que je pratique pour le plaisir : je ne les présente pas comme des compétences professionnelles abouties.</p>
           </div>
           <div data-a="rise">
+            <h3>Brevets et permis</h3>
+            <p>{BREVETS.join(' · ')}.</p>
             <h3>Langues</h3>
             <p>{LANGS.map((l) => `${l.name} ${l.level}`).join(' · ')}</p>
+          </div>
+          <div data-a="rise">
             <h3>Et aussi</h3>
             <p>{INTERESTS.join(', ')}.</p>
+            <p>Depuis peu, je me suis mis à la chasse sous-marine, et j’aimerais me mettre au vélo de route.</p>
           </div>
         </div>
       </div>

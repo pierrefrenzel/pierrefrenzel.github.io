@@ -4,7 +4,7 @@ export const INTRO_LAYOUT = {
   zOffset: 0.005,
   lines: [
     { key: 'text_PORTFOLIO', fallback: 'PORTFOLIO', y: 0.5, size: 0.052, weight: 'semibold', spacing: 0.34, color: '#4d6b60' },
-    { key: 'text_NAME', fallback: 'PIERRE FRENZEL', y: 0.22, size: 0.2, weight: 'regular', spacing: 0.015, color: '#243C36', ready: true },
+    { key: 'text_NAME', fallback: 'PIERRE FRENZEL', y: 0.22, size: 0.19, weight: 'bold', spacing: -0.01, color: '#243C36', ready: true },
     { key: 'text_SUB', override: true, fallback: 'Web · Vidéo · Motion · Design · Jeux', y: -0.16, size: 0.06, weight: 'regular', spacing: 0.015, color: '#243C36' },
     { key: 'text_HINT', fallback: 'Scroll pour découvrir mon univers', y: -0.46, size: 0.04, weight: 'semibold', spacing: 0.08, color: '#4d6b60' },
   ],

@@ -54,7 +54,7 @@ export default function SiteApp() {
       <main>
         <Poster go={go} onOpen={setOpen} />
         <ProjectGrid onOpen={setOpen} />
-        <Skills onOpen={setOpen} onTour={() => setTour(true)} onPrefetch={load3D} compact={compact} />
+        <Skills onOpen={setOpen} onTour={() => setTour(true)} onPrefetch={load3D} compact={compact} go={go} />
         <Journey />
         <About />
         <Contact onLegal={() => setLegal(true)} />

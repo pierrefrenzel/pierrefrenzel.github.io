@@ -7,7 +7,8 @@ export const ASSETS = {
 }
 
 export const FONTS = {
-  light: `${BASE}fonts/inter-latin-300.woff`,
-  regular: `${BASE}fonts/inter-latin-400.woff`,
-  semibold: `${BASE}fonts/inter-latin-600.woff`,
+  light: `${BASE}fonts/bricolage-400.woff`,
+  regular: `${BASE}fonts/bricolage-400.woff`,
+  semibold: `${BASE}fonts/bricolage-600.woff`,
+  bold: `${BASE}fonts/bricolage-800.woff`,
 }

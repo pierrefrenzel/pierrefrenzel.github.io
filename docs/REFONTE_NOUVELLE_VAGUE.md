@@ -58,3 +58,10 @@ Retour : trop d'animations et d'éléments, barre de navigation pleine largeur, 
 - Animations : une seule animation d'apparition (fondu + glissement de 20 px). Supprimés : lettres animées, avion et feuilles au scroll, parallaxe souris, sortie de l'affiche au scroll, zooms et révélations des images.
 - Éléments : affiche réduite à 3 widgets (code, Bézier, timeline). Retirés de l'affiche : images-clés, objet 3D fil de fer, miniature Trench Hero. Les démos fil de fer et images-clés restent dans la section compétences.
 - Parcours : ligne et étapes statiques, sans avion ni feuilles.
+
+## 8. Deuxième série d'ajustements (14 déc., 13h)
+- Compétences : accordéon remplacé par une bibliothèque interactive. Quatre livres (Développer, Concevoir, Animer, Expérimenter) ouvrent la démo et les projets liés ; lampe à allumer, plante, livres « Projets » et « Contact », cube « Bureau 3D ».
+- Affiche : taille du nom calculée avec la hauteur de la fenêtre, widget Bézier placé à droite de « Frenzel », plus de chevauchement testé de 390 à 1920 px.
+- Titres coupés : `overflow: hidden` retiré des lettres animées.
+- Visite 3D : police Bricolage Grotesque (instances statiques 400/600/800 dans `public/fonts/`) pour le texte 3D, Manrope pour l'interface.
+- À propos : texte agrandi, bloc « Brevets et permis » (plongeur niveau 1, permis côtier, BNSSA, PSE2), chasse sous-marine et vélo de route ajoutés.
