@@ -434,7 +434,7 @@ export default function Library3D({ active, activeBook, lit, sway, compact, redu
         <Hot {...hot} id="camera" label="Photo et vidéo" position={[L.cam, fA, 0.02]} lift={0.02}><Camera /></Hot>
         <Hot {...hot} id="pad" label="Jeux vidéo" position={[L.pad, fA + 0.12, 0.08]} lift={0.02}><Pad /></Hot>
         <Hot {...hot} id="drone" label="Drone FPV" position={[L.drone, fA, 0.02]} lift={0.02}><Drone reduced={reduced} /></Hot>
-        <Hot {...hot} id="films" label="Films" position={[L.cd, L.cdFloor, 0.02]} lift={0.03}><Cd /></Hot>
+        <Hot {...hot} id="films" label="Cinéma" position={[L.cd, L.cdFloor, 0.02]} lift={0.03}><Cd /></Hot>
         <Hot {...hot} id="dog" label="Futur compagnon" position={[L.dog, fC, 0.04]} lift={0.03}><Bowl /></Hot>
         <Hot {...hot} id="food" label="Gourmand" position={[L.food, L.foodFloor, 0.04]} lift={0.03}><Cheese /></Hot>
       </Canvas>

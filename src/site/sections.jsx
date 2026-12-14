@@ -69,7 +69,7 @@ const OBJECTS = {
   pad: { t: 'Jeux vidéo', p: ['J’aime créer des jeux sur Unity, et plus largement essayer le plus de choses possible. Mon rêve : créer un jeu comme ceux de Team Cherry.', 'Mes jeux préférés : Hollow Knight, dont j’ai obtenu le trophée platine, et Hollow Knight: Silksong. J’aime aussi beaucoup Sea of Thieves.'] },
   drone: { t: 'Drone FPV', p: ['J’ai commencé le drone FPV il y a peu, avec un petit BetaFPV Air75 à caméra analogique. Pour l’instant c’est perso : j’apprends petit à petit.', 'Plus tard, j’aimerais bien proposer des prestations en drone.'] },
   dog: { t: 'Futur compagnon', p: ['Un de mes projets pour la suite : avoir un chien.'] },
-  films: { t: 'Films', p: ['J’aime beaucoup les films, et j’en ai vu pas mal.'] },
+  films: { t: 'Cinéma', p: ['Ce qui me plaît le plus dans un film, c’est l’univers : les décors, la façon dont c’est tourné, à quel point on arrive à s’y plonger.', 'C’est aussi pour ça que j’adore After Effects : on peut y refaire les effets spéciaux qu’on voit au cinéma. Et les films Ghibli me donnent parfois envie de créer des jeux en 2D.', 'Quelques coups de cœur : Le Comte de Monte-Cristo, The Batman, Seul sur Mars, Project Hail Mary, L’Odyssée, Spider-Man: Brand New Day.'] },
 }
 
 // Bibliothèque plein écran : scène 3D (Library3D) dont chaque objet ouvre une fenêtre ou renvoie vers une section.
@@ -102,7 +102,7 @@ export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
   const s = SKILLS[book]
   const kb = [
     ...SKILLS.map((k, i) => [`skill-${i}`, `Livre : ${k.k}`]),
-    ['lamp', lit ? 'Éteindre la lampe' : 'Allumer la lampe'], ['camera', 'Photo et vidéo'], ['pad', 'Jeux vidéo'], ['drone', 'Drone FPV'], ['films', 'Films'], ['dog', 'Futur compagnon'], ['food', 'Gourmand'], ['globe', 'Mon parcours'], ['projets', 'Projets'], ['contact', 'Contact'],
+    ['lamp', lit ? 'Éteindre la lampe' : 'Allumer la lampe'], ['camera', 'Photo et vidéo'], ['pad', 'Jeux vidéo'], ['drone', 'Drone FPV'], ['films', 'Cinéma'], ['dog', 'Futur compagnon'], ['food', 'Gourmand'], ['globe', 'Mon parcours'], ['projets', 'Projets'], ['contact', 'Contact'],
     ...(compact ? [] : [['tour', 'Visiter mon bureau en 3D']]),
   ]
   return (
