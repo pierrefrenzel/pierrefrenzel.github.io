@@ -1,0 +1,52 @@
+# Refonte « Nouvelle Vague » — documentation
+
+Date : 14 décembre 2026. Référence avant refonte : tag git `avant-nouvelle-vague` (commit 49e2cf4). Retour arrière : `git checkout avant-nouvelle-vague`.
+
+## 1. Problèmes identifiés (état avant)
+- Site responsive correct mais direction artistique « maquette laboratoire » : héro texte + image classique, sections en cartes similaires.
+- Compétences présentées en listes, sans démonstration réelle.
+- Parcours absent de la page d'accueil, pas de narration.
+- Navigation en barre classique, visite 3D peu intégrée visuellement au site.
+
+## 2. Décisions de design
+- Palette exclusive : crème #F8F7F2, menthe #D8EDDF, lavande #C9C7F5, citron #D9ED91, vert profond #243C36 (remplace le noir). Variables CSS dans `site.css`.
+- Polices (2, libres) : Bricolage Grotesque (titres) et Manrope (texte), sous-ensemble latin en `public/fonts/`.
+- Accueil = affiche graphique : « Pierre Frenzel » géant + widgets réels (fenêtre de code qui se tape, courbe de Bézier à poignées déplaçables, timeline de montage avec vrais noms de clips, courbe d'images-clés, icosaèdre fil de fer rotatif, miniature Trench Hero qui ouvre le projet).
+- Scroll : l'affiche sort du cadre, le nom grossit, fond crème → menthe, sans bloquer le scroll.
+- Projets : sélection éditoriale asymétrique de 5 projets + index typographique des 23 projets avec filtres et aperçu au survol.
+- Compétences en 4 domaines : Développer / Concevoir / Animer / Expérimenter, avec démos (ouvertes d'office sur mobile).
+- Parcours : avion en papier qui suit le scroll, étape Canada avec feuilles d'érable.
+- À propos : texte existant, loisirs présentés comme loisirs, pas comme compétences pro.
+- Dock flottant en bas (fond vert profond, actif citron) : Accueil / Projets / À propos / Contact + « Visite 3D » (desktop).
+- Visite 3D : même palette (bouton, texte d'intro, murs teintés au runtime). Le GLB et le .blend ne sont pas modifiés.
+
+## 3. Changements techniques
+- Nouveaux : `src/site/Poster.jsx`, `src/site/widgets.jsx`, `public/fonts/*.woff`.
+- Réécrits : `src/site/SiteApp.jsx`, `src/site/sections.jsx`, `src/site/site.css`.
+- Modifiés : `data.js` (NAV, `GITHUB`, `JOURNEY`), `ProjectModal.jsx` (`data-cat`), `config/introText.js`, `scene/IntroText.jsx` (option `override`), `utils/prepareScene.js` (teintes runtime), `index.html` (theme-color, description).
+- Aucune dépendance ajoutée. Widgets en canvas/SVG/CSS, pause hors écran (IntersectionObserver).
+- Animations dans `gsap.matchMedia('(prefers-reduced-motion: no-preference)')` ; en reduced-motion le contenu est affiché directement.
+- Projets, médias et `src/data/projects.js` inchangés.
+
+## 4. Captures
+Dossier `docs/refonte/` : `fin_d_*` (desktop 1440×900), `fin_m_*` (mobile 390×844), `3d_visite.png` (visite 3D). Avant : voir le tag git.
+
+## 5. Tests réalisés (Chrome headless, Playwright)
+- Desktop 1440 et mobile 390 : toutes sections, aucun débordement horizontal.
+- Fiche projet s'ouvre depuis la sélection et l'index, Echap ferme.
+- Filtre « Motion design » → 2 lignes. Poignée Bézier déplaçable. Survol des compétences.
+- Dock : clic Contact → actif Contact. Premier Tab → lien d'évitement.
+- `prefers-reduced-motion` : texte du code affiché en entier, pas de transform.
+- Visite 3D : chargement sans erreur JS.
+- Console : aucune erreur.
+
+## 6. Limites / non fait
+- Pas de page dédiée par projet : fiches en modale, accent de couleur selon la catégorie.
+- Visite 3D desktop uniquement (non obligatoire).
+- Pas de photos Canada dans le parcours.
+- Pas de routeur (site à page unique).
+- Lien GitHub `https://github.com/pierrefrenzel` supposé : à vérifier.
+- Dates et formulations du parcours reprises des données existantes : à relire.
+- `LEGAL.host` non renseigné.
+- Test réel sur appareils tactiles et Safari non fait.
+- Audit de contraste fait à l'œil, pas avec un outil.

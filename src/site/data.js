@@ -1,10 +1,21 @@
 // Contenu du site. Sources : CV de Pierre (PDF) et README du dossier « portfolio 3d - content ».
+// Dock flottant : les sections « selection » et « savoir-faire » comptent pour l'accueil.
 export const NAV = [
-  { id: 'accueil', label: 'Accueil' },
-  { id: 'apropos', label: 'À propos' },
-  { id: 'projets', label: 'Projets' },
-  { id: 'contact', label: 'Contact' },
-  { id: 'cv', label: 'CV' },
+  { id: 'accueil', label: 'Accueil', also: ['selection', 'savoir-faire'] },
+  { id: 'projets', label: 'Projets', also: [] },
+  { id: 'apropos', label: 'À propos', also: ['parcours'] },
+  { id: 'contact', label: 'Contact', also: [] },
+]
+
+export const GITHUB = 'https://github.com/pierrefrenzel'
+
+// Étapes du parcours (mêmes informations que le CV). `canada` déclenche l'animation de l'avion.
+export const JOURNEY = [
+  { when: '2022 – 2023', title: 'Baccalauréat général', place: 'Lycée Jean Moulin, Pézenas', text: 'En parallèle : manœuvre en maçonnerie chez Bouhaleb Construction. Monter des murs en pierre, contrôler les aplombs, préparer le mortier.' },
+  { when: '2023 – 2024', title: 'BNSSA et PSE2', place: 'Croix Blanche de Béziers', text: 'Surveillant de baignade au camping Captun Lou Village : surveiller, aider, guider, soigner.' },
+  { when: '2024 – 2025', title: 'BUT MMI, 2ᵉ année', place: 'IUT de Béziers', text: 'Marathon MMI : un brief client, quatre jours, vidéos, identité et site. Chef de groupe, teaser et meilleure production audiovisuelle.' },
+  { when: '2025 – 2026', title: 'Semestre 5 au Canada', place: 'Cégep de Saint-Jérôme', text: 'BUT MMI, 3ᵉ année. Une autre façon de travailler, en autonomie. Puis stage de communication au lycée Les Buissonnets (identité visuelle, print, motion design, site web).', canada: true },
+  { when: 'Février – avril 2027', title: 'Semestre 6 et stage', place: 'France', text: 'Je cherche un stage polyvalent du 1er février au 23 avril 2027, où je pourrai toucher à plusieurs métiers du numérique.', next: true },
 ]
 
 export const CONTACT_INFO = {

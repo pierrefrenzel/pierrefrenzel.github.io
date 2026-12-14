@@ -2,48 +2,38 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useIsMobile } from '../hooks/useIsMobile'
 import SiteLoader from '../ui/SiteLoader'
 import { NAV } from './data'
-import { Home, About, Projects, Contact, CvSection } from './sections'
+import { PROJECTS } from '../data/projects'
+import Poster from './Poster'
+import { About, Contact, Journey, ProjectIndex, Selection, Skills } from './sections'
+import ProjectModal from './ProjectModal'
 import Legal from './Legal'
 
 const load3D = () => import('./Portfolio3D.jsx')
 const Portfolio3D = lazy(load3D)
-
-const TONES = { accueil: '#FFF3D6', apropos: '#E3EFFF', projets: '#FFE8DF', contact: '#DFF7EC', cv: '#FFF3D6' }
 const BASE = import.meta.env.BASE_URL
 
 export default function SiteApp() {
   const [tour, setTour] = useState(false)
-  const [menu, setMenu] = useState(false)
   const [legal, setLegal] = useState(false)
+  const [open, setOpen] = useState(null)
   const [active, setActive] = useState('accueil')
   const compact = useIsMobile()
 
-  // La couleur de fond change doucement avec la section visible ; le lien actif suit.
+  // Le dock suit la section visible.
   useEffect(() => {
     if (tour) return
-    const root = document.documentElement
+    const map = {}
+    NAV.forEach((n) => { map[n.id] = n.id; n.also.forEach((a) => { map[a] = n.id }) })
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return
-          setActive(e.target.id)
-          root.style.setProperty('--bg', TONES[e.target.id])
-        })
-      },
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(map[e.target.id])),
       { rootMargin: '-45% 0px -50% 0px' },
     )
-    NAV.forEach((n) => document.getElementById(n.id) && io.observe(document.getElementById(n.id)))
+    Object.keys(map).forEach((id) => document.getElementById(id) && io.observe(document.getElementById(id)))
     return () => io.disconnect()
   }, [tour])
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('site-lock', menu)
-    return () => document.documentElement.classList.remove('site-lock')
-  }, [menu])
-
   const go = (id) => (e) => {
-    e.preventDefault()
-    setMenu(false)
+    e?.preventDefault()
     document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
 
@@ -54,32 +44,29 @@ export default function SiteApp() {
       </Suspense>
     )
   }
-
+  const project = PROJECTS.find((p) => p.id === open)
   return (
     <div className="site">
-      <header className="hd">
-        <a className="hd__logo" href="#accueil" onClick={go('accueil')} aria-label="Pierre Frenzel, accueil">
-          <img src={`${BASE}brand/logo.png`} alt="" width="67" height="51" />
-        </a>
-        <nav className={`hd__nav${menu ? ' is-open' : ''}`} aria-label="Navigation principale">
-          {NAV.map((n) => (
-            <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'is-on' : ''} onClick={go(n.id)}>{n.label}</a>
-          ))}
-        </nav>
-        {!compact && <button className="btn btn--sm btn--blue hd__3d" onClick={() => setTour(true)} onPointerEnter={load3D}>Visite 3D</button>}
-        <button className="hd__burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}><i /><i /></button>
-      </header>
+      <a className="skip" href="#selection" onClick={go('selection')}>Aller au contenu</a>
+      <a className="logo" href="#accueil" onClick={go('accueil')} aria-label="Pierre Frenzel, accueil">
+        <img src={`${BASE}brand/logo.png`} alt="" width="67" height="51" />
+      </a>
       <main>
-        <Home compact={compact} onTour={() => setTour(true)} onPrefetch={load3D} go={go} />
+        <Poster go={go} onOpen={setOpen} />
+        <Selection onOpen={setOpen} go={go} />
+        <Skills onOpen={setOpen} onTour={() => setTour(true)} onPrefetch={load3D} compact={compact} />
+        <Journey />
         <About />
-        <Projects />
-        <Contact />
-        <CvSection />
+        <ProjectIndex onOpen={setOpen} />
+        <Contact onLegal={() => setLegal(true)} />
       </main>
-      <footer className="ft">
-        <span>© 2026 Pierre Frenzel · <button className="ft__link" onClick={() => setLegal(true)}>Mentions légales</button></span>
-        <a href="#accueil" onClick={go('accueil')}>Haut de page ↑</a>
-      </footer>
+      <nav className="dock" aria-label="Navigation principale">
+        {NAV.map((n) => (
+          <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'is-on' : ''} aria-current={active === n.id ? 'true' : undefined} onClick={go(n.id)}>{n.label}</a>
+        ))}
+        {!compact && <button className="dock__3d" onClick={() => setTour(true)} onPointerEnter={load3D} onFocus={load3D}>Visite 3D</button>}
+      </nav>
+      {project && <ProjectModal p={project} onClose={() => setOpen(null)} />}
       {legal && <Legal onClose={() => setLegal(false)} />}
     </div>
   )

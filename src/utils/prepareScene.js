@@ -2,6 +2,8 @@ import { MeshBasicMaterial, DoubleSide, TextureLoader, SRGBColorSpace } from 'th
 import { CONTACT_SHADOW_OPACITY } from '../config/lighting'
 import { createScreenTexture } from './screenTexture'
 
+// Habillage Nouvelle Vague : teintes appliquées au runtime sur certains matériaux (le fichier GLB n'est pas modifié).
+const TINT = { Room_Wall_OffWhite: '#cfe6d8', Room_Baseboard: '#F8F7F2', Notebook_Cover: '#243C36', PostIt_Paper: '#D9ED91', Pen_Navy: '#8f8ad8' }
 const CONTACT = /ContactShadow$|PostIt_Shadow$/
 const DISPLAY = /_DisplaySurface$/
 
@@ -26,6 +28,7 @@ export function prepareScene(scene) {
     if (!o.isMesh) return
 
     const mats = matsOf(o)
+    mats.forEach((m) => { if (TINT[m.name]) m.color.set(TINT[m.name]) })
 
     if (o.name === 'Laptop_Screen') {
       // Le matériau du GLB est quasi miroir (roughness 0.1) : il reflète tout l'environnement.

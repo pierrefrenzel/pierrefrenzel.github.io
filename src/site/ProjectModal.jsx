@@ -64,7 +64,7 @@ export default function ProjectModal({ p, onClose }) {
 
   return (
     <div className="pm" onClick={onClose}>
-      <article className="pm__box" ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={p.title} onClick={(e) => e.stopPropagation()}>
+      <article className="pm__box" data-cat={p.cats[0]} ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={p.title} onClick={(e) => e.stopPropagation()}>
         <button className="pm__close" onClick={onClose} aria-label="Fermer">×</button>
         <header className="pm__head">
           <div className="pm__tags">{p.cats.map((c) => <span key={c} className={`tag tag--${c}`}>{CATEGORY_LABEL[c]}</span>)}<small>{p.period}</small></div>

@@ -2,3 +2,8 @@ node_modules
 dist
 *.log
 .DS_Store
+_preview
+_pv_*.zip
+
+_pv*.zip
+ziTLfllO

@@ -47,7 +47,7 @@ function IntroContent({ anchor, onReady }) {
   })
 
   const content = (line) => {
-    const raw = anchor.userData?.[line.key]
+    const raw = line.override ? undefined : anchor.userData?.[line.key]
     const str = typeof raw === 'string' && raw.trim() ? raw : line.fallback
     return str.replace(/\s*[↓⬇]\s*$/, '')
   }
