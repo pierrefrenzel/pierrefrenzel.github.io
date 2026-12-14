@@ -277,6 +277,21 @@ function Cd() {
   )
 }
 
+// Gamelle et os : le chien que j'aimerais avoir.
+function Bowl() {
+  const pts = useMemo(() => [[0.001, 0], [0.13, 0], [0.17, 0.02], [0.19, 0.1], [0.165, 0.1], [0.14, 0.035], [0.001, 0.035]].map(([x, y]) => new THREE.Vector2(x, y)), [])
+  return (
+    <>
+      <mesh castShadow receiveShadow><latheGeometry args={[pts, 40]} />{mat(C.lav)}</mesh>
+      {[[-0.05, 0.02], [0.03, -0.04], [0.06, 0.04], [-0.02, -0.06], [0.0, 0.05]].map(([x, z], i) => <mesh key={i} position={[x, 0.05, z]}><sphereGeometry args={[0.03, 10, 10]} />{mat(C.forest)}</mesh>)}
+      <group position={[0.27, 0.03, 0.06]} rotation={[0, 0.5, 0]}>
+        <mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.022, 0.022, 0.18, 12]} />{mat(C.cream)}</mesh>
+        {[[-0.09, -0.022], [-0.09, 0.022], [0.09, -0.022], [0.09, 0.022]].map(([x, z], i) => <mesh key={i} position={[x, 0, z]} castShadow><sphereGeometry args={[0.032, 12, 12]} />{mat(C.cream)}</mesh>)}
+      </group>
+    </>
+  )
+}
+
 function Pad() {
   return (
     <group rotation={[-0.5, -0.25, 0]}>
@@ -361,8 +376,8 @@ export default function Library3D({ active, activeBook, lit, sway, compact, redu
   // Deux compositions : étroite (téléphone, portrait) et large (ordinateur, paysage).
   const W = wide ? 7.4 : 3.7
   const L = wide
-    ? { lamp: -3.0, frame: -1.65, plant: 0.3, books: -3.45, globe: 1.3, vase: -2.1, vaseFloor: fA, cube: -3.0, cam: 0.0, pad: 1.2, drone: 2.4, cd: -0.75, cdFloor: fC }
-    : { lamp: -1.15, frame: 0.18, plant: 1.32, books: -1.55, globe: 0.95, vase: -0.62, vaseFloor: fA, cube: -1.35, cam: 0.05, pad: 0.78, drone: 1.4, cd: -0.98, cdFloor: fA }
+    ? { lamp: -3.0, frame: -1.65, plant: 0.3, books: -3.45, globe: 1.3, vase: -2.1, vaseFloor: fA, cube: -3.0, cam: 0.0, pad: 1.2, drone: 2.4, cd: -0.75, cdFloor: fC, dog: 1.05 }
+    : { lamp: -1.15, frame: 0.18, plant: 1.32, books: -1.55, globe: 0.95, vase: -0.62, vaseFloor: fA, cube: -1.35, cam: 0.05, pad: 0.78, drone: 1.4, cd: -0.98, cdFloor: fA, dog: -0.38 }
   const xs = []
   let cx = L.books
   BOOKS.forEach((b) => { xs.push(cx + b.w / 2); cx += b.w + 0.025 })
@@ -405,6 +420,7 @@ export default function Library3D({ active, activeBook, lit, sway, compact, redu
         <Hot {...hot} id="pad" label="Jeux vidéo" position={[L.pad, fA + 0.12, 0.08]} lift={0.02}><Pad /></Hot>
         <Hot {...hot} id="drone" label="Drone FPV" position={[L.drone, fA, 0.02]} lift={0.02}><Drone reduced={reduced} /></Hot>
         <Hot {...hot} id="films" label="Films" position={[L.cd, L.cdFloor, 0.02]} lift={0.03}><Cd /></Hot>
+        <Hot {...hot} id="dog" label="Futur compagnon" position={[L.dog, fC, 0.04]} lift={0.03}><Bowl /></Hot>
       </Canvas>
       <div className="lib3d__tip" ref={tipEl} style={{ opacity: tip ? 1 : 0 }} aria-hidden="true">{tip}</div>
     </div>

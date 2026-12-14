@@ -74,11 +74,6 @@ function IntroContent({ anchor, onReady }) {
           </Text>
         ))}
         {/* Habillage d'affiche, même langage que l'accueil : disque citron, carte lavande, arc et croix en vert profond. */}
-        <Deco mats={mats} index={4} color="#D9ED91" position={[1.12, 0.57, -0.001]}><circleGeometry args={[0.25, 64]} /></Deco>
-        <Deco mats={mats} index={5} color="#C9C7F5" position={[-1.12, -0.46, -0.001]} rotation={-0.14}><planeGeometry args={[0.5, 0.3]} /></Deco>
-        <Deco mats={mats} index={6} color="#243C36" position={[-1.0, 0.52, 0]}><ringGeometry args={[0.18, 0.192, 64, 1, 0.2, 4.2]} /></Deco>
-        <Deco mats={mats} index={7} color="#243C36" position={[1.2, -0.46, 0]}><planeGeometry args={[0.16, 0.007]} /></Deco>
-        <Deco mats={mats} index={8} color="#243C36" position={[1.2, -0.46, 0]} rotation={Math.PI / 2}><planeGeometry args={[0.16, 0.007]} /></Deco>
         <Bar mats={mats} index={0} color={divider.color} size={[divider.width, divider.height]} position={[0, divider.y, 0]} />
         <group ref={arrow} position={[0, arrowCfg.y, 0]}>
           <Bar mats={mats} index={1} color={arrowCfg.color} size={[0.0035, 0.034]} position={[0, 0.004, 0]} />
