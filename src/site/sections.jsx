@@ -65,7 +65,7 @@ function Pop({ onClose, children, label }) {
 // Objets « personnels » de la bibliothèque : une fenêtre chacun.
 const OBJECTS = {
   camera: { t: 'Photo et vidéo', p: ['La photo et la vidéo, je les pratique en cours comme pour le plaisir.', 'Prochain projet : m’acheter mon propre appareil photo.'] },
-  pad: { t: 'Jeux vidéo', p: ['Mes jeux préférés : Hollow Knight, que j’ai terminé à 100 % jusqu’au trophée platine, et Hollow Knight: Silksong. J’aime aussi beaucoup Sea of Thieves.', 'J’aime créer des jeux sur Unity, et plus largement essayer le plus de choses possible. Mon rêve : créer un jeu comme ceux de Team Cherry.'] },
+  pad: { t: 'Jeux vidéo', p: ['Mes jeux préférés : Hollow Knight, dont j’ai obtenu le trophée platine, et Hollow Knight: Silksong. J’aime aussi beaucoup Sea of Thieves.', 'J’aime créer des jeux sur Unity, et plus largement essayer le plus de choses possible. Mon rêve : créer un jeu comme ceux de Team Cherry.'] },
   drone: { t: 'Drone FPV', p: ['Je fais voler un drone FPV. C’est une passion que je pratique pour le plaisir.'] },
   films: { t: 'Films', p: ['J’aime beaucoup les films, et j’en ai vu pas mal.'] },
 }
