@@ -18,7 +18,7 @@ export const INTERACTIONS = {
   watch:      { kind: 'view',   anchor: 'Watch_Camera_Anchor',      size: [0.075, 0.075], fit: [0.55, 0.8],  title: 'Mes activités sportives', noPanel: true, marker: 'Watch_Label_Anchor' },
   photoframe: { kind: 'view',   anchor: 'PhotoFrame_Camera_Anchor', size: [0.2, 0.135],   fit: [0.72, 0.92], title: 'Mes photos', marker: 'PhotoFrame_Label_Anchor', placeholder: true },
   lamp:       { kind: 'action', marker: 'Lamp_Label_Anchor' },
-  coffee:     { kind: 'action', marker: 'Coffee_Label_Anchor', label: 'Hot ☕' },
+  coffee:     { kind: 'action', marker: 'Coffee_Label_Anchor', label: 'Chaud' },
   hp:         { kind: 'action', marker: 'Headphones_Label_Anchor', label: () => (music.playing ? 'Mettre la musique en pause' : 'Écouter de la musique') },
   postit:     { kind: 'note',   marker: 'PostIt_Label_Anchor' },
 }
