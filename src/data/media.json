@@ -653,5 +653,29 @@
    "boutique": "projects/marathon-mmi-2025/poster-boutique.webp",
    "mercedes": "projects/marathon-mmi-2025/poster-mercedes.webp"
   }
+ },
+ "prestashop": {
+  "thumb": "projects/prestashop/thumb.webp",
+  "images": [
+   {
+    "src": "projects/prestashop/img1.webp",
+    "w": 1130,
+    "h": 1062,
+    "alt": "Page d’accueil de BuildMyPC : diaporama et produits en promotion"
+   },
+   {
+    "src": "projects/prestashop/img2.webp",
+    "w": 1130,
+    "h": 1067,
+    "alt": "Catégorie Ordinateurs avec filtres par disponibilité, sélection et prix"
+   },
+   {
+    "src": "projects/prestashop/img3.webp",
+    "w": 1600,
+    "h": 886,
+    "alt": "Configuration des pages du thème dans l’administration PrestaShop"
+   }
+  ],
+  "posters": {}
  }
 }

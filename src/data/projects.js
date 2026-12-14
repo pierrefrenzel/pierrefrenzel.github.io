@@ -242,6 +242,22 @@ export const PROJECTS = [
     skills: ['Programmation de jeu', 'Game design', 'Gestion de vagues et de niveaux', 'Interface de jeu'],
     videos: [{ type: 'local', file: 'trench-hero.mp4', poster: 'trench-hero', title: 'Démonstration' }],
   }),
+  P('prestashop', {
+    title: 'Boutique PrestaShop — BuildMyPC',
+    tagline: 'Une boutique en ligne de PC gaming, pour découvrir l’interface et le fonctionnement de PrestaShop.',
+    cats: ['web'], layout: 'web', period: 'BUT MMI 2 · IUT de Béziers',
+    intro: [
+      'En deuxième année, nous avons réalisé un site sous PrestaShop pour découvrir l’interface et le fonctionnement de ce CMS dédié au e-commerce. J’ai imaginé BuildMyPC, une boutique de PC gaming.',
+      'Le travail a été court : je suis moins à l’aise sur PrestaShop que sur WordPress. Mais face à cette interface, je sais obtenir un site fonctionnel avec un style correct.',
+    ],
+    role: [
+      'Catalogue organisé en catégories (ordinateurs, composants, accessoires gaming), avec filtres par disponibilité, promotions et prix.',
+      'Page d’accueil avec diaporama et mise en avant des produits en promotion.',
+      'Configuration du thème depuis l’administration (menu, pages, catégories) pour un rendu sombre cohérent avec l’univers gaming.',
+    ],
+    tools: ['PrestaShop'],
+    skills: ['E-commerce', 'CMS', 'Configuration de thème'],
+  }),
   P('wordpress-mythologie', {
     title: 'Site WordPress — Mythologie grecque',
     tagline: 'Un site d’articles sur les dieux, héros et créatures de la Grèce antique.',
