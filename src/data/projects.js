@@ -6,7 +6,7 @@
 import media from './media.json'
 
 const BASE = import.meta.env.BASE_URL
-const abs = (p) => `${BASE}${p}`
+const abs = (p) => (/^https?:/.test(p) ? p : `${BASE}${p}`)
 const P = (id, d) => {
   const m = media[id] || { images: [], posters: {} }
   return {

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { gsap } from '../utils/gsap'
+import { gsap, ScrollTrigger } from '../utils/gsap'
 import { BezierEditor, CodeWindow, Keyframes, Timeline, Wireframe } from './widgets'
 import { CONTACT_INFO, GITHUB, BREVETS, INTERESTS, INTERNSHIP, JOURNEY, LANGS } from './data'
 import { CATEGORIES, CATEGORY_LABEL, PROJECTS } from '../data/projects'
@@ -130,7 +130,10 @@ export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
 
 /* ---------- Parcours : défilement horizontal, avion vers le Canada ---------- */
 const Leaf = ({ className }) => <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2 4 2-1-.5 5 3.5-2-1 4 4-1-2 4 2 1-9 2v5h-2v-5l-9-2 2-1-2-4 4 1-1-4 3.5 2L8 4l2 1z" /></svg>
-const Plane = () => <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 20 L62 2 L40 38 L30 24 Z" /><path d="M30 24 L62 2" className="fold" /><path d="M30 24 L28 36 L40 38" className="fold" /></svg>
+// Avion de ligne vu du dessus, nez vers le haut.
+const Plane = () => <svg viewBox="0 0 60 64" aria-hidden="true"><path d="M30 2c2.6 0 4 3 4 7v13l23 13v6l-23-6v12l7 5v5l-11-3-11 3v-5l7-5V35L3 41v-6l23-13V9c0-4 1.4-7 4-7z" /></svg>
+// Ligne descendante suivie par la boule (repère 1000 × 100).
+const RAIL = 'M0 8 C120 8 170 30 300 34 S520 46 640 62 S860 92 1000 92'
 
 export function Journey() {
   const ref = useRef(null)
@@ -141,20 +144,67 @@ export function Journey() {
       const root = ref.current, tr = track.current
       root.classList.add('is-pinned')
       const dist = () => Math.max(0, tr.scrollWidth - root.clientWidth + 48)
-      const trig = { trigger: root, start: 'top top', end: () => `+=${dist()}`, invalidateOnRefresh: true }
-      const move = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { ...trig, pin: true, scrub: 0.6, anticipatePin: 1 } })
-      gsap.fromTo(root.querySelector('.jr__bar i'), { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { ...trig, scrub: 0.6 } })
+      // Défilement plus long que la distance réelle : le parcours se lit plus lentement.
+      const len = () => dist() * 1.8 + innerHeight * 0.6
+      const trig = { trigger: root, start: 'top top', end: () => `+=${len()}`, invalidateOnRefresh: true }
+      const move = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { ...trig, pin: true, scrub: 0.8, anticipatePin: 1 } })
+
+      // Boule qui roule le long de la ligne.
+      const rail = root.querySelector('.jr__rail'), path = rail.querySelector('.jr__path'), done = rail.querySelector('.jr__done')
+      const ball = root.querySelector('.jr__ball')
+      const total = path.getTotalLength()
+      // Avec vector-effect, les pointillés se comptent en pixels écran : longueurs mesurées en pixels.
+      const pxLen = (t, sx, sy) => {
+        let px = 0
+        for (let i = 1; i <= 60; i++) { const a = path.getPointAtLength(total * t * (i - 1) / 60), b = path.getPointAtLength(total * t * i / 60); px += Math.hypot((b.x - a.x) * sx, (b.y - a.y) * sy) }
+        return px
+      }
+      const place = (t) => {
+        const r = rail.getBoundingClientRect(), sx = r.width / 1000, sy = r.height / 100
+        const pt = path.getPointAtLength(total * t), px = pxLen(t, sx, sy), full = pxLen(1, sx, sy)
+        const R = ball.offsetWidth / 2
+        gsap.set(ball, { x: pt.x * sx - R, y: pt.y * sy - R * 2, rotate: (px / R) * 57.3 })
+        done.style.strokeDasharray = `${full} ${full}`
+        done.style.strokeDashoffset = String(full - px)
+      }
+      const roll = { t: 0 }
+      place(0)
+      gsap.to(roll, { t: 1, ease: 'none', onUpdate: () => place(roll.t), scrollTrigger: { ...trig, scrub: 0.8 } })
+
+      // Avion qui traverse la section en diagonale pendant l'étape du Canada.
+      const plane = root.querySelector('.jr__plane'), trail = root.querySelector('.jr__trail')
+      const A = [0.95, -0.12], B = [0.6, 1.12], fly = { t: 0 }
+      const draw = () => {
+        const W = root.clientWidth, H = root.clientHeight, t = fly.t
+        const ang = Math.atan2((B[1] - A[1]) * H, (B[0] - A[0]) * W) * 57.3 + 90
+        gsap.set(plane, { x: W * (A[0] + (B[0] - A[0]) * t), y: H * (A[1] + (B[1] - A[1]) * t), rotate: ang, opacity: t > 0 && t < 1 ? 1 : 0 })
+        const L = Math.hypot((B[0] - A[0]) * W, (B[1] - A[1]) * H)
+        trail.style.strokeDasharray = `${L} ${L}`
+        trail.style.strokeDashoffset = String(L * (1 - t))
+        trail.style.opacity = t > 0 ? '1' : '0'
+      }
+      draw()
       const ca = root.querySelector('.jr__canada')
-      // L'avion traverse l'écran pendant que l'étape du Canada passe.
-      gsap.fromTo(root.querySelector('.jr__plane'), { x: () => -innerWidth * 0.25, y: 40, rotate: 6 }, { x: () => innerWidth * 1.05, y: -40, rotate: -5, ease: 'none', scrollTrigger: { trigger: ca, containerAnimation: move, start: 'left 100%', end: 'right 0%', scrub: true } })
+      gsap.to(fly, { t: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: ca, containerAnimation: move, start: 'left 85%', end: 'right 25%', scrub: true } })
       root.querySelectorAll('.jr__leaf').forEach((l, i) => gsap.fromTo(l, { y: -20, rotate: 0 }, { y: 60 + i * 30, rotate: (i % 2 ? -1 : 1) * 120, ease: 'none', scrollTrigger: { trigger: ca, containerAnimation: move, start: 'left 90%', end: 'right 10%', scrub: true } }))
-      return () => root.classList.remove('is-pinned')
+
+      // Les hauteurs au-dessus changent (polices, images, 3D) : on recalcule les positions.
+      let tm
+      const refresh = () => { clearTimeout(tm); tm = setTimeout(() => ScrollTrigger.refresh(), 200) }
+      const ro = new ResizeObserver(refresh)
+      ro.observe(document.body)
+      document.fonts?.ready.then(refresh)
+      addEventListener('load', refresh)
+      return () => { ro.disconnect(); removeEventListener('load', refresh); root.classList.remove('is-pinned') }
     })
     return () => mm.revert()
   }, [])
   return (
     <section id="parcours" className="journey" ref={ref} aria-labelledby="jr-h">
       <div className="wrap-x"><h2 id="jr-h" className="jr__h">Mon parcours</h2></div>
+      <svg className="jr__sky" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line className="jr__trail" x1="95" y1="-12" x2="60" y2="112" />
+      </svg>
       <div className="jr__plane" aria-hidden="true"><Plane /></div>
       <div className="jr__scroller" tabIndex={0} role="region" aria-label="Étapes de mon parcours, défilement horizontal">
         <ol className="jr__track" ref={track}>
@@ -169,7 +219,13 @@ export function Journey() {
           ))}
         </ol>
       </div>
-      <div className="jr__bar" aria-hidden="true"><i /></div>
+      <div className="jr__rail" aria-hidden="true">
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+          <path className="jr__path" d={RAIL} />
+          <path className="jr__done" d={RAIL} />
+        </svg>
+        <b className="jr__ball"><i /></b>
+      </div>
     </section>
   )
 }

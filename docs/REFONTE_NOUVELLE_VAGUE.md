@@ -79,3 +79,9 @@ Retour : trop d'animations et d'éléments, barre de navigation pleine largeur, 
 - Parcours : défilement horizontal épinglé (GSAP ScrollTrigger). Un avion traverse l'écran pendant l'étape du Canada, avec des feuilles d'érable. Sans animation (reduced motion), simple bande défilante.
 - Titres de Contact, À propos, Projets et Compétences réduits.
 - Visite 3D : habillage d'affiche sur l'écran d'intro (disque citron, carte lavande, arc, croix).
+
+## 11. Quatrième série (14 déc., 17h)
+- Projets : l'interview de soi-même est retirée. Marathon MMI 2025 (prix de la meilleure production audiovisuelle) est ajouté, avec la miniature YouTube de la vidéo en aperçu (chargée depuis i.ytimg.com, qui autorise CORS ; `crossOrigin` est activé pour l'écran 3D).
+- À propos : photo réduite à 340 px de large maximum, recadrée en 4:5, textes et titres plus petits.
+- Parcours : défilement environ 1,8 fois plus long. Une boule roule sur une ligne descendante et indique la progression. Un avion de ligne traverse la section en diagonale, avec sa traînée, pendant l'étape du Canada. Les positions de défilement sont recalculées quand la page change de hauteur (polices, images, 3D), ce qui corrige le défilement qui ne marchait pas toujours.
+- Blender : toujours injoignable (extension obsolète). La boule et l'avion sont faits en SVG et CSS.

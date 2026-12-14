@@ -110,16 +110,16 @@ html.site-lock { overflow: hidden; }
 /* ---------- Parcours ---------- */
 
 /* ---------- À propos ---------- */
-.about { background: var(--mint); padding: clamp(64px, 12vh, 140px) 0; }
-.ab__h { margin-bottom: clamp(32px, 7vh, 80px); font-size: clamp(2.4rem, 6vw, 5.6rem); line-height: 0.9; }
-.ab__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
-.ab__photo { margin: 0; box-shadow: 16px 16px 0 var(--lav); }
-.ab__photo img { display: block; width: 100%; height: auto; }
-.ab__text { display: grid; gap: 1.4rem; max-width: 64ch; font-size: clamp(1.15rem, 1.5vw, 1.45rem); line-height: 1.6; font-weight: 500; }
-.ab__big { font: 800 clamp(2.1rem, 4.4vw, 4.2rem)/1.02 var(--display); letter-spacing: -0.03em; }
-.ab__ai { padding: 22px 26px; background: var(--lime); }
-.ab__more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.55; gap: clamp(24px, 5vw, 80px); margin-top: clamp(40px, 8vh, 90px); padding-top: 28px; border-top: 2px solid var(--forest); }
-.ab__more h3 { font-size: 1.5rem; margin-bottom: 8px; letter-spacing: -0.01em; }
+.about { background: var(--mint); padding: clamp(56px, 9vh, 110px) 0; }
+.ab__h { margin-bottom: clamp(24px, 4vh, 48px); font-size: clamp(2.2rem, 5vw, 4.4rem); line-height: 0.9; }
+.ab__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.ab__photo { margin: 0; width: 100%; max-width: 340px; box-shadow: 12px 12px 0 var(--lav); }
+.ab__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+.ab__text { display: grid; gap: 1.1rem; max-width: 72ch; font-size: clamp(1.02rem, 1.15vw, 1.18rem); line-height: 1.6; font-weight: 500; }
+.ab__big { font: 800 clamp(1.7rem, 2.8vw, 2.6rem)/1.05 var(--display); letter-spacing: -0.025em; }
+.ab__ai { padding: 16px 20px; background: var(--lime); }
+.ab__more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.55; gap: clamp(24px, 5vw, 80px); margin-top: clamp(40px, 8vh, 90px); padding-top: 28px; border-top: 2px solid var(--forest); }
+.ab__more h3 { font-size: 1.3rem; margin-bottom: 8px; letter-spacing: -0.01em; }
 .ab__more h3:not(:first-child) { margin-top: 22px; }
 .ab__list { margin: 0 0 4px; padding: 0; list-style: none; display: grid; gap: 6px; }
 .ab__list span { color: var(--forest-80); }
@@ -215,8 +215,8 @@ html.site-lock { overflow: hidden; }
 /* ---------- Tablette ---------- */
 @media (max-width: 1000px) {
   .ab__grid, .ct__grid, .ab__more { grid-template-columns: 1fr; }
-  .ab__text { font-size: 1.12rem; }
-  .ab__photo { max-width: 420px; }
+  .ab__text { font-size: 1.05rem; }
+  .ab__photo { max-width: 240px; }
 }
 
 /* ---------- Mobile ---------- */
@@ -332,13 +332,19 @@ html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
 .jr__step.is-next { border-style: dashed; background: transparent; }
 .jr__leaf { position: absolute; width: clamp(34px, 5vw, 64px); fill: var(--lime); stroke: var(--forest); stroke-width: 0.9; stroke-linejoin: round; pointer-events: none; }
 .jr__leaf--0 { right: -14px; top: -22px; } .jr__leaf--1 { right: 14%; bottom: -26px; fill: var(--cream); }
-.jr__plane { display: none; position: absolute; left: 0; top: 74%; z-index: 3; width: 78px; pointer-events: none; }
-.jr__plane svg { display: block; width: 100%; overflow: visible; fill: var(--lime); stroke: var(--forest); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
-.jr__plane .fold { fill: none; }
-.jr__plane::before { content: ''; position: absolute; right: 100%; top: 50%; width: 38vw; border-top: 3px dashed var(--forest); opacity: 0.5; }
-.jr__bar { display: none; }
+.jr__plane { display: none; position: absolute; left: 0; top: 0; z-index: 4; width: clamp(46px, 5vw, 72px); margin: calc(clamp(46px, 5vw, 72px) / -2) 0 0 calc(clamp(46px, 5vw, 72px) / -2); pointer-events: none; opacity: 0; filter: drop-shadow(10px 14px 0 rgba(36, 60, 54, 0.18)); }
+.jr__plane svg { display: block; width: 100%; fill: var(--cream); stroke: var(--forest); stroke-width: 2; stroke-linejoin: round; }
+.jr__sky { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.jr__trail { fill: none; stroke: var(--forest); stroke-width: 2.5; stroke-dasharray: 0 99999; opacity: 0; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.jr__rail { display: none; }
 .journey.is-pinned { height: 100svh; min-height: 560px; padding: 70px 0 74px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 0; }
 .journey.is-pinned .jr__scroller { overflow: visible; padding-bottom: 8px; }
-.journey.is-pinned .jr__plane { display: block; }
-.journey.is-pinned .jr__bar { display: block; position: absolute; left: clamp(16px, 4vw, 64px); right: clamp(16px, 4vw, 64px); bottom: 78px; height: 5px; border-radius: 3px; background: var(--line); }
-.journey.is-pinned .jr__bar i { display: block; height: 100%; border-radius: 3px; background: var(--forest); transform-origin: left; }
+.journey.is-pinned .jr__plane, .journey.is-pinned .jr__sky { display: block; }
+.journey.is-pinned .jr__rail { display: block; position: absolute; left: clamp(16px, 4vw, 64px); right: clamp(16px, 4vw, 64px); bottom: clamp(40px, 7vh, 70px); height: clamp(60px, 11vh, 110px); }
+.jr__rail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.jr__path, .jr__done { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.jr__path { stroke: var(--forest); stroke-width: 2; stroke-dasharray: 2 7; opacity: 0.45; }
+.jr__done { stroke: var(--forest); stroke-width: 4; stroke-dasharray: 0 99999; }
+.jr__ball { position: absolute; left: 0; top: 0; width: clamp(34px, 3.4vw, 50px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--forest); background: radial-gradient(circle at 32% 28%, #f4fbd2 0 12%, var(--lime) 38%, #a9c25a 100%); box-shadow: 0 10px 14px -6px rgba(36, 60, 54, 0.45); overflow: hidden; will-change: transform; }
+.jr__ball i { position: absolute; inset: -2px 42%; background: var(--forest); border-radius: 4px; opacity: 0.85; }
+.jr__ball i::after { content: ''; position: absolute; inset: 42% -260%; background: var(--forest); border-radius: 4px; }

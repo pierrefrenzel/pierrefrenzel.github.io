@@ -114,6 +114,7 @@ export function createScreenTexture() {
   PROJECTS.slice(0, 6).forEach((p) => {
     if (!p.thumb) return
     const im = new Image()
+    im.crossOrigin = 'anonymous' // miniatures YouTube (CORS autorisé)
     im.onload = () => {
       IMAGES.set(p.id, im)
       draw(g)
