@@ -67,7 +67,7 @@ const OBJECTS = {
   camera: { t: 'Photo et vidéo', p: ['J’adore la photo et la vidéo en général.', 'J’ai beaucoup de passions et j’aimerais toutes les mettre en images : le sport avant tout, la moto, les voitures, les animaux, et même la nourriture.', 'Prochain projet : m’acheter mon propre appareil photo.'] },
   food: { t: 'Gourmand', p: ['Les tielles, le fuet et le morbier. Mes trois faiblesses.'] },
   pad: { t: 'Jeux vidéo', p: ['J’aime créer des jeux sur Unity, et plus largement essayer le plus de choses possible. Mon rêve : créer un jeu comme ceux de Team Cherry.', 'Mes jeux préférés : Hollow Knight, dont j’ai obtenu le trophée platine, et Hollow Knight: Silksong. J’aime aussi beaucoup Sea of Thieves.'] },
-  drone: { t: 'Drone FPV', p: ['Je fais voler un drone FPV. C’est une passion que je pratique pour le plaisir.'] },
+  drone: { t: 'Drone FPV', p: ['J’ai commencé le drone FPV il y a peu, avec un petit BetaFPV Air75 à caméra analogique. Pour l’instant c’est perso : j’apprends petit à petit.', 'Plus tard, j’aimerais bien proposer des prestations en drone.'] },
   dog: { t: 'Futur compagnon', p: ['Un de mes projets pour la suite : avoir un chien.'] },
   films: { t: 'Films', p: ['J’aime beaucoup les films, et j’en ai vu pas mal.'] },
 }
