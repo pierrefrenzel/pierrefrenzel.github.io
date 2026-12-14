@@ -224,12 +224,12 @@ export function ProjectGrid({ onOpen }) {
     <section id="projets" className="projects" ref={ref} aria-labelledby="pg-h">
       <div className="wrap-x">
         <h2 id="pg-h" className="pg__h">Projets</h2>
-        <p className="pg__lead">{PROJECTS.length > 1 ? `${PROJECTS.length} réalisations pendant mes trois années de BUT MMI, en solo ou en équipe.` : 'Une première réalisation. D’autres viendront compléter la sélection.'}</p>
-        {PROJECTS.length > 1 && <div className="pg__filters" role="group" aria-label="Filtrer par catégorie">
+        <p className="pg__lead">{PROJECTS.length} réalisations pendant mes trois années de BUT MMI, en solo ou en équipe.</p>
+        <div className="pg__filters" role="group" aria-label="Filtrer par catégorie">
           {CATEGORIES.map((c) => (
             <button key={c.id} aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.label}<sup>{count(c.id)}</sup></button>
           ))}
-        </div>}
+        </div>
         <ul className="pg__grid">
           {list.map((p, i) => (
             <li key={p.id}>
