@@ -64,7 +64,8 @@ function Pop({ onClose, children, label }) {
 
 // Objets « personnels » de la bibliothèque : une fenêtre chacun.
 const OBJECTS = {
-  camera: { t: 'Photo et vidéo', p: ['J’adore la photo et la vidéo en général.', 'Sportif, passionné de motos, de voitures et d’animaux, j’aimerais en faire mes sujets de photos et de vidéos.', 'Prochain projet : m’acheter mon propre appareil photo.'] },
+  camera: { t: 'Photo et vidéo', p: ['J’adore la photo et la vidéo en général.', 'J’ai beaucoup de passions et j’aimerais toutes les mettre en images : le sport avant tout, la moto, les voitures, les animaux, et même la nourriture.', 'Prochain projet : m’acheter mon propre appareil photo.'] },
+  food: { t: 'Gourmand', p: ['Les tielles, le fuet et le morbier. Mes trois faiblesses.'] },
   pad: { t: 'Jeux vidéo', p: ['Mes jeux préférés : Hollow Knight, dont j’ai obtenu le trophée platine, et Hollow Knight: Silksong. J’aime aussi beaucoup Sea of Thieves.', 'J’aime créer des jeux sur Unity, et plus largement essayer le plus de choses possible. Mon rêve : créer un jeu comme ceux de Team Cherry.'] },
   drone: { t: 'Drone FPV', p: ['Je fais voler un drone FPV. C’est une passion que je pratique pour le plaisir.'] },
   dog: { t: 'Futur compagnon', p: ['Un de mes projets pour la suite : avoir un chien.'] },
@@ -101,7 +102,7 @@ export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
   const s = SKILLS[book]
   const kb = [
     ...SKILLS.map((k, i) => [`skill-${i}`, `Livre : ${k.k}`]),
-    ['lamp', lit ? 'Éteindre la lampe' : 'Allumer la lampe'], ['camera', 'Photo et vidéo'], ['pad', 'Jeux vidéo'], ['drone', 'Drone FPV'], ['films', 'Films'], ['dog', 'Futur compagnon'], ['globe', 'Mon parcours'], ['projets', 'Projets'], ['contact', 'Contact'],
+    ['lamp', lit ? 'Éteindre la lampe' : 'Allumer la lampe'], ['camera', 'Photo et vidéo'], ['pad', 'Jeux vidéo'], ['drone', 'Drone FPV'], ['films', 'Films'], ['dog', 'Futur compagnon'], ['food', 'Gourmand'], ['globe', 'Mon parcours'], ['projets', 'Projets'], ['contact', 'Contact'],
     ...(compact ? [] : [['tour', 'Visiter mon bureau en 3D']]),
   ]
   return (

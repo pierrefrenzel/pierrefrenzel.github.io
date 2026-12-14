@@ -126,8 +126,8 @@ export function Timeline({ className = '' }) {
     <div className={`wd wd--timeline ${className}`} aria-hidden="true">
       <div className="tl-ruler">{Array.from({ length: 9 }, (_, i) => <span key={i}>{`00:0${i}`}</span>)}</div>
       <div className="tl-track"><b>V2</b><span style={{ left: '8%', width: '34%' }} className="c1">Teaser GumOver</span><span style={{ left: '46%', width: '30%' }} className="c2">Titres</span></div>
-      <div className="tl-track"><b>V1</b><span style={{ left: '0%', width: '28%' }} className="c3">B-Roll</span><span style={{ left: '30%', width: '40%' }} className="c4">Interview</span><span style={{ left: '72%', width: '26%' }} className="c3">Étalonnage</span></div>
-      <div className="tl-track tl-track--a"><b>A1</b><span style={{ left: '0%', width: '98%' }} className="wave">Paysage sonore</span></div>
+      <div className="tl-track"><b>V1</b><span style={{ left: '0%', width: '28%' }} className="c3">B-Roll</span><span style={{ left: '30%', width: '40%' }} className="c4">Marathon MMI</span><span style={{ left: '72%', width: '26%' }} className="c3">Étalonnage</span></div>
+      <div className="tl-track tl-track--a"><b>A1</b><span style={{ left: '0%', width: '98%' }} className="wave" /></div>
       <i className="tl-head" />
     </div>
   )

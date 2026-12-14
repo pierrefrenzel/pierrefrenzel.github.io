@@ -55,10 +55,10 @@ html.site-lock { overflow: hidden; }
 .poster__l2 { margin-top: -0.2em; margin-left: 8vw; font-weight: 300; font-stretch: 75%; letter-spacing: -0.035em; }
 .poster__name span span { display: inline-block; }
 .w { position: absolute; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
-.w--wire { right: 8%; top: 14%; width: min(17%, 300px); z-index: 3; }
+.w--wire { right: 4%; top: 8%; width: min(20%, 330px); z-index: 3; }
 .w--wire img, .w--wire canvas { display: block; }
-.w--bez { left: calc(11.5vw + 1.7 * var(--fs)); top: calc(3.5vh + 1.02 * var(--fs)); width: 16.5%; z-index: 3; }
-.w--tl { right: 3%; bottom: 12%; width: 38%; z-index: 3; }
+.w--bez { right: calc(4% + min(20%, 330px) - 4%); top: calc(8% + min(20vw, 330px) * 0.72); width: min(18%, 300px); z-index: 4; }
+.w--tl { right: 4%; bottom: 11%; width: min(40%, 680px); z-index: 3; }
 .poster__info { position: absolute; left: 3%; bottom: 11%; z-index: 3; width: min(30%, 440px); }
 .poster__info p { font-size: clamp(0.95rem, 1.25vw, 1.15rem); line-height: 1.45; font-weight: 500; }
 .poster__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
