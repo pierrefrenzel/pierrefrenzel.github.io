@@ -149,9 +149,8 @@ export function Journey() {
       const trig = { trigger: root, start: 'top top', end: () => `+=${len()}`, invalidateOnRefresh: true }
       const move = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { ...trig, pin: true, scrub: 0.8, anticipatePin: 1 } })
 
-      // Boule qui roule le long de la ligne.
+      // Ligne descendante qui se trace avec la progression.
       const rail = root.querySelector('.jr__rail'), path = rail.querySelector('.jr__path'), done = rail.querySelector('.jr__done')
-      const ball = root.querySelector('.jr__ball')
       const total = path.getTotalLength()
       // Avec vector-effect, les pointillés se comptent en pixels écran : longueurs mesurées en pixels.
       const pxLen = (t, sx, sy) => {
@@ -161,9 +160,7 @@ export function Journey() {
       }
       const place = (t) => {
         const r = rail.getBoundingClientRect(), sx = r.width / 1000, sy = r.height / 100
-        const pt = path.getPointAtLength(total * t), px = pxLen(t, sx, sy), full = pxLen(1, sx, sy)
-        const R = ball.offsetWidth / 2
-        gsap.set(ball, { x: pt.x * sx - R, y: pt.y * sy - R * 2, rotate: (px / R) * 57.3 })
+        const px = pxLen(t, sx, sy), full = pxLen(1, sx, sy)
         done.style.strokeDasharray = `${full} ${full}`
         done.style.strokeDashoffset = String(full - px)
       }
@@ -224,7 +221,6 @@ export function Journey() {
           <path className="jr__path" d={RAIL} />
           <path className="jr__done" d={RAIL} />
         </svg>
-        <b className="jr__ball"><i /></b>
       </div>
     </section>
   )

@@ -345,6 +345,3 @@ html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
 .jr__path, .jr__done { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .jr__path { stroke: var(--forest); stroke-width: 2; stroke-dasharray: 2 7; opacity: 0.45; }
 .jr__done { stroke: var(--forest); stroke-width: 4; stroke-dasharray: 0 99999; }
-.jr__ball { position: absolute; left: 0; top: 0; width: clamp(34px, 3.4vw, 50px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--forest); background: radial-gradient(circle at 32% 28%, #f4fbd2 0 12%, var(--lime) 38%, #a9c25a 100%); box-shadow: 0 10px 14px -6px rgba(36, 60, 54, 0.45); overflow: hidden; will-change: transform; }
-.jr__ball i { position: absolute; inset: -2px 42%; background: var(--forest); border-radius: 4px; opacity: 0.85; }
-.jr__ball i::after { content: ''; position: absolute; inset: 42% -260%; background: var(--forest); border-radius: 4px; }
