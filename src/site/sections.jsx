@@ -143,7 +143,7 @@ export function Journey() {
       root.classList.add('is-pinned')
       const dist = () => Math.max(0, tr.scrollWidth - root.clientWidth + 48)
       // Défilement plus long que la distance réelle : le parcours se lit plus lentement.
-      const len = () => dist() * 1.8 + innerHeight * 0.6
+      const len = () => (innerWidth < 760 ? dist() * 1.05 + innerHeight * 0.2 : dist() * 1.8 + innerHeight * 0.6)
       const trig = { trigger: root, start: 'top top', end: () => `+=${len()}`, invalidateOnRefresh: true }
       const move = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { ...trig, pin: true, scrub: 0.8, anticipatePin: 1 } })
 
@@ -241,6 +241,14 @@ export function About() {
 /* ---------- Index des projets ---------- */
 export function ProjectGrid({ onOpen }) {
   const [cat, setCat] = useState('all')
+  const [more, setMore] = useState(false)
+  // Sur téléphone, la grille complète est très longue : on montre d’abord 8 projets.
+  const [small, setSmall] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(max-width: 760px)').matches)
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 760px)'), on = () => setSmall(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
   const ref = useRef(null)
   useAnimations(ref)
   const list = PROJECTS.filter((p) => cat === 'all' || p.cats.includes(cat))
@@ -256,7 +264,7 @@ export function ProjectGrid({ onOpen }) {
           ))}
         </div>
         <ul className="pg__grid">
-          {list.map((p, i) => (
+          {(small && !more ? list.slice(0, 8) : list).map((p, i) => (
             <li key={p.id}>
               <button className="pcard" onClick={() => onOpen(p.id)}>
                 <img src={p.thumb} alt="" width="800" height="450" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
@@ -266,6 +274,7 @@ export function ProjectGrid({ onOpen }) {
             </li>
           ))}
         </ul>
+        {small && !more && list.length > 8 && <button className="pg__more" onClick={() => setMore(true)}>Voir les {list.length - 8} autres projets</button>}
       </div>
     </section>
   )

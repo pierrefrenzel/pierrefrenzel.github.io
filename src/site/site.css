@@ -271,7 +271,13 @@ html body .loader__bar span { background: var(--lime); }
 .pcard__m { display: block; padding: 0 16px 14px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--forest-80); }
 .pcard:hover, .pcard:focus-visible { background: var(--lime); }
 @media (max-width: 1000px) { .pg__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .pg__grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .pg__grid { gap: 10px; }
+  .pcard { border-radius: 10px; }
+  .pcard__t { padding: 8px 10px 2px; font-size: 0.95rem; }
+  .pcard__m { padding: 0 10px 10px; font-size: 0.6rem; }
+}
+.pg__more { display: block; margin: 18px auto 0; padding: 12px 22px; border: 2px solid var(--forest); border-radius: 999px; background: var(--lime); font: 800 0.95rem var(--text); color: var(--forest); cursor: pointer; }
 
 /* Compétences : bibliothèque plein écran */
 .skills { position: relative; height: 100svh; min-height: 640px; padding-bottom: 60px; overflow: hidden; background: radial-gradient(ellipse at 68% 48%, #fff 0, var(--cream) 38%, var(--mint) 100%); }
@@ -306,7 +312,9 @@ html body .loader__bar span { background: var(--lime); }
 .sk__proofs button { padding: 7px 14px; border: 2px solid var(--forest); border-radius: 999px; background: none; font-weight: 700; cursor: pointer; }
 .sk__proofs button:hover { background: var(--lime); }
 @media (max-width: 900px) {
-  .lib__head { display: block; width: auto; right: 16px; top: 70px; }
+  .lib__head { display: block; width: auto; right: 16px; top: 64px; }
+  .lib3d { top: 190px; bottom: 100px; }
+  .lib__hint { bottom: 72px; }
   .sk__h { font-size: clamp(2rem, 9vw, 3.2rem); } .sk__lead { font-size: 0.9rem; max-width: 40ch; }
 }
 @media (prefers-reduced-motion: reduce) { .lp, .lp__box { animation: none; } }
