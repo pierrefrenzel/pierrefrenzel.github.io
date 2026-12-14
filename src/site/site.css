@@ -222,7 +222,7 @@ html.site-lock { overflow: hidden; }
 @keyframes wait { from { margin-left: 0; } to { margin-left: 60%; } }
 .sl__text { display: flex; justify-content: space-between; margin: 14px 2px 0; font-weight: 700; }
 .sl__retry { margin-top: 12px; padding: 10px 20px; border: 2px solid var(--forest); border-radius: 999px; background: var(--lime); font: 700 1rem var(--text); cursor: pointer; }
-.tour-exit { position: fixed; top: max(18px, env(safe-area-inset-top)); right: 76px; z-index: 7; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--forest); color: var(--lime); font: 700 0.85rem var(--text); cursor: pointer; box-shadow: 0 6px 20px rgba(36, 60, 54, 0.3); }
+.tour-exit { position: fixed; top: max(18px, env(safe-area-inset-top)); left: 18px; z-index: 7; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--forest); color: var(--lime); font: 700 0.85rem var(--text); cursor: pointer; box-shadow: 0 6px 20px rgba(36, 60, 54, 0.3); }
 .tour-exit:hover { background: var(--lime); color: var(--forest); }
 
 /* ---------- Tablette ---------- */
@@ -330,3 +330,6 @@ html body .loader__bar span { background: var(--lime); }
 
 /* Visite 3D : mêmes polices que l'accueil */
 .panel h1, .panel h2, .panel h3, .nb h1, .nb h2, .nb h3 { font-family: 'Bricolage', 'Manrope', system-ui, sans-serif; letter-spacing: -0.02em; }
+
+/* Le bouton « retour » des objets passe sous « Retour au site » (tous deux à gauche). */
+html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
