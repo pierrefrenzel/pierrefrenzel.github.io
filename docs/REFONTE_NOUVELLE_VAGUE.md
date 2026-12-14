@@ -85,3 +85,10 @@ Retour : trop d'animations et d'éléments, barre de navigation pleine largeur, 
 - À propos : photo réduite à 340 px de large maximum, recadrée en 4:5, textes et titres plus petits.
 - Parcours : défilement environ 1,8 fois plus long. Une boule roule sur une ligne descendante et indique la progression. Un avion de ligne traverse la section en diagonale, avec sa traînée, pendant l'étape du Canada. Les positions de défilement sont recalculées quand la page change de hauteur (polices, images, 3D), ce qui corrige le défilement qui ne marchait pas toujours.
 - Blender : toujours injoignable (extension obsolète). La boule et l'avion sont faits en SVG et CSS.
+
+## 12. Nouvel accueil (14 déc., 17h45)
+- Nom centré en majuscules, au premier plan (z-index 5). Autour, quatre éléments en collage placés derrière le nom : carte de code, objet 3D en fil de fer dans un cercle menthe, courbe de Bézier sur carte citron, timeline de montage sur carte lavande.
+- Les éléments sont positionnés par rapport au nom (unité `--fs`, la taille du nom). Ils grandissent donc avec lui et ne descendent jamais sur le texte du dessous.
+- La taille du nom dépend de la largeur et de la hauteur de l'écran, sans plafond bas : le rendu reste proportionné jusqu'au 4K (vidéoprojecteur). Les textes de l'accueil grandissent aussi sur les très grands écrans.
+- Sous 900 px de large, la timeline est retirée. Sur téléphone, le code et l'objet 3D passent au-dessus du nom.
+- Vérifié sur 13 tailles, de 360×640 à 3840×2160 : aucun élément ne touche le texte, le logo ou la barre du haut, aucun débordement horizontal, et les boutons restent au-dessus de la barre de navigation.
