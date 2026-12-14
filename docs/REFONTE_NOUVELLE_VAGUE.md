@@ -65,3 +65,10 @@ Retour : trop d'animations et d'éléments, barre de navigation pleine largeur, 
 - Titres coupés : `overflow: hidden` retiré des lettres animées.
 - Visite 3D : police Bricolage Grotesque (instances statiques 400/600/800 dans `public/fonts/`) pour le texte 3D, Manrope pour l'interface.
 - À propos : texte agrandi, bloc « Brevets et permis » (plongeur niveau 1, permis côtier, BNSSA, PSE2), chasse sous-marine et vélo de route ajoutés.
+
+## 9. Bibliothèque 3D plein écran (14 déc., 13h30)
+- La section « Ce que je sais faire » est maintenant une bibliothèque 3D plein écran (`src/site/Library3D.jsx`, React Three Fiber, chargée à la demande). Blender n'était pas joignable (serveur MCP à mettre à jour) : les modèles sont générés en code, dans la palette, sans fichier de modèle.
+- Objets cliquables : 4 livres (fenêtre avec démo, outils, projets liés), lampe (allume l'étagère), plante, globe (vers le parcours), livres à plat Projets et Contact, appareil photo / manette / drone (fenêtre « En dehors des cours »), cube (visite 3D, ordinateur seulement).
+- Responsive : le cadrage de la caméra s'adapte au format. Sans WebGL ou au clavier : liste de boutons équivalente.
+- Post-it de la visite 3D : gribouillis à l'encre ajouté par texture au runtime (`src/utils/postitScribble.js`), le GLB n'est pas modifié.
+- À propos : « Permis et brevets » détaillé (permis B, A2, côtier, plongeur niveau 1, BNSSA et PSE2 avec leur statut).

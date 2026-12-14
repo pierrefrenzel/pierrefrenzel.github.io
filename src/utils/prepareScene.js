@@ -1,3 +1,4 @@
+import { scribbleTexture } from './postitScribble'
 import { MeshBasicMaterial, DoubleSide, TextureLoader, SRGBColorSpace } from 'three'
 import { CONTACT_SHADOW_OPACITY } from '../config/lighting'
 import { createScreenTexture } from './screenTexture'
@@ -49,6 +50,15 @@ export function prepareScene(scene) {
         offset(m, -2)
       })
     } else if (DISPLAY.test(o.name)) {
+      if (o.name === 'PostIt_DisplaySurface') {
+        // Gribouillis à l'encre : on comprend qu'un texte est écrit sur le post-it (texture créée au runtime, GLB inchangé).
+        const tex = scribbleTexture()
+        mats.forEach((m) => {
+          m.map = tex
+          m.color.set('#ffffff')
+          m.needsUpdate = true
+        })
+      }
       if (o.name === 'CV_DisplaySurface') {
         // Vrai CV sur la feuille (convention glTF : flipY = false). Ratio 1414×2000 = page A4.
         const tex = new TextureLoader().load(`${import.meta.env.BASE_URL}cv/cv.webp`)

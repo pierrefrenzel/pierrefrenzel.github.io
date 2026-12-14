@@ -54,7 +54,14 @@ export const SKILLS = [
 
 export const LANGS = [{ name: 'Anglais', level: 'B2' }, { name: 'Espagnol', level: 'A2' }]
 export const INTERESTS = ['Course à pied', 'Natation', 'Escalade', 'Musculation', 'Jeux vidéo', 'Films', 'Voyages', 'Moto', 'Cuisine', 'Danse']
-export const BREVETS = ['Plongeur niveau 1', 'Permis côtier', 'BNSSA', 'PSE2']
+export const BREVETS = [
+  { name: 'Permis B', note: 'voiture' },
+  { name: 'Permis A2', note: 'passage au permis A prévu bientôt' },
+  { name: 'Permis côtier', note: '' },
+  { name: 'Plongeur niveau 1', note: '' },
+  { name: 'BNSSA', note: 'déjà obtenu, à recycler cette année pour le garder' },
+  { name: 'PSE2', note: 'déjà obtenu, non recyclé : à repasser' },
+]
 
 // Mentions légales : à compléter avec l'hébergeur réel une fois le site mis en ligne (nom, adresse, téléphone).
 // Tant que `host.name` est vide, la page indique que l'hébergeur sera précisé à la mise en ligne.
