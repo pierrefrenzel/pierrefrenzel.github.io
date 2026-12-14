@@ -4,7 +4,7 @@ import SiteLoader from '../ui/SiteLoader'
 import { NAV } from './data'
 import { PROJECTS } from '../data/projects'
 import Poster from './Poster'
-import { About, Contact, Journey, ProjectIndex, Selection, Skills } from './sections'
+import { About, Contact, Journey, ProjectGrid, Skills } from './sections'
 import ProjectModal from './ProjectModal'
 import Legal from './Legal'
 
@@ -47,17 +47,16 @@ export default function SiteApp() {
   const project = PROJECTS.find((p) => p.id === open)
   return (
     <div className="site">
-      <a className="skip" href="#selection" onClick={go('selection')}>Aller au contenu</a>
+      <a className="skip" href="#projets" onClick={go('projets')}>Aller au contenu</a>
       <a className="logo" href="#accueil" onClick={go('accueil')} aria-label="Pierre Frenzel, accueil">
         <img src={`${BASE}brand/logo.png`} alt="" width="67" height="51" />
       </a>
       <main>
         <Poster go={go} onOpen={setOpen} />
-        <Selection onOpen={setOpen} go={go} />
+        <ProjectGrid onOpen={setOpen} />
         <Skills onOpen={setOpen} onTour={() => setTour(true)} onPrefetch={load3D} compact={compact} />
         <Journey />
         <About />
-        <ProjectIndex onOpen={setOpen} />
         <Contact onLegal={() => setLegal(true)} />
       </main>
       <nav className="dock" aria-label="Navigation principale">

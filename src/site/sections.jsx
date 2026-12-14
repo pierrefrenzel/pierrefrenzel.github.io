@@ -16,87 +16,27 @@ export const Chars = ({ text, className = '' }) => (
   </span>
 )
 
-// Animations d'apparition variées, désactivées si l'utilisateur préfère moins de mouvement.
+// Une seule animation discrète (fondu + léger glissement), désactivée si l'utilisateur préfère moins de mouvement.
 function useAnimations(ref) {
   useEffect(() => {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const root = ref.current
-      const trig = (el, extra = {}) => ({ trigger: el, start: 'top 82%', toggleActions: 'play none none none', ...extra })
-      root.querySelectorAll('[data-a="chars"]').forEach((el) => gsap.from(el.querySelectorAll('.chars__c'), { yPercent: 120, rotate: 8, duration: 0.8, stagger: 0.025, ease: 'power4.out', scrollTrigger: trig(el) }))
-      root.querySelectorAll('[data-a="wipe"]').forEach((el) => gsap.from(el, { clipPath: 'inset(0 100% 0 0)', duration: 1.1, ease: 'power3.inOut', scrollTrigger: trig(el) }))
-      root.querySelectorAll('[data-a="slide"]').forEach((el) => gsap.from(el, { xPercent: 14, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: trig(el) }))
-      root.querySelectorAll('[data-a="rise"]').forEach((el) => gsap.from(el, { y: 36, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: trig(el, { start: 'top 88%' }) }))
-      root.querySelectorAll('[data-a="zoom"]').forEach((el) => { const im = el.querySelector('img'); gsap.fromTo(im, { scale: 1.25, yPercent: -6 }, { scale: 1, yPercent: 6, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }) })
-      root.querySelectorAll('[data-a="grow"]').forEach((el) => gsap.fromTo(el, { scale: 0.7, borderRadius: 80 }, { scale: 1, borderRadius: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 25%', scrub: true } }))
+      ref.current.querySelectorAll('[data-a="rise"]').forEach((el) => gsap.from(el, { y: 20, opacity: 0, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' } }))
     })
     return () => mm.revert()
   }, [])
 }
 
-/* ---------- Sélection de projets (composition éditoriale) ---------- */
 const SHORT = { 'stage-buissonnets': 'Les Buissonnets', 'marathon-gumover': 'GumOver', 'broll-perroquet': 'Le Perroquet', phaserverse: 'PhaserVerse', 'figma-kore': 'Kore' }
 const meta = (p) => `${p.cats.map((c) => CATEGORY_LABEL[c]).join(' · ')}${year(p) ? ` · ${year(p)}` : ''}`
 
-function Shot({ p, className = '', anim, onOpen, eager }) {
-  return (
-    <button className={`shot ${className}`} data-a={anim} onClick={() => onOpen(p.id)} aria-label={`Ouvrir le projet : ${p.title}`}>
-      <img src={p.thumb} alt="" width="800" height="450" loading={eager ? 'eager' : 'lazy'} decoding="async" />
-    </button>
-  )
-}
-
-export function Selection({ onOpen, go }) {
-  const ref = useRef(null)
-  useAnimations(ref)
-  const [a, b, c, d, e] = ['stage-buissonnets', 'marathon-gumover', 'broll-perroquet', 'phaserverse', 'figma-kore'].map(byId)
-  const Txt = ({ p, n, cls = '' }) => (
-    <div className={`sel__txt ${cls}`}>
-      <span className="sel__n" aria-hidden="true">{n}</span>
-      <h3 data-a="chars"><Chars text={SHORT[p.id]} /></h3>
-      <p className="sel__sub">{p.title.includes('—') && p.title.split('—')[0].trim() !== SHORT[p.id] ? p.title.split('—')[0].trim() : ''}</p>
-      <p data-a="rise">{p.tagline}</p>
-      <small>{meta(p)}</small>
-    </div>
-  )
-  return (
-    <section id="selection" className="selection" ref={ref} aria-labelledby="sel-h">
-      <div className="wrap-x">
-        <h2 id="sel-h" className="sel__h" data-a="chars"><Chars text="Quelques réalisations" /></h2>
-      </div>
-      <article className="sel sel--1">
-        <div className="sel__imgwrap" data-a="grow"><Shot p={a} onOpen={onOpen} eager /></div>
-        <Txt p={a} n="01" />
-      </article>
-      <article className="sel sel--2">
-        <Shot p={b} className="sel__img2" anim="slide" onOpen={onOpen} />
-        <Txt p={b} n="02" />
-      </article>
-      <article className="sel sel--3">
-        <div className="sel__cine" data-a="zoom"><Shot p={c} onOpen={onOpen} /></div>
-        <Txt p={c} n="03" cls="sel__txt--over" />
-      </article>
-      <article className="sel sel--4">
-        <Shot p={d} className="sel__a" anim="wipe" onOpen={onOpen} />
-        <Shot p={byId('trench-hero')} className="sel__b" anim="rise" onOpen={onOpen} />
-        <Txt p={d} n="04" />
-      </article>
-      <article className="sel sel--5">
-        <Txt p={e} n="05" />
-        <Shot p={e} className="sel__tall" anim="wipe" onOpen={onOpen} />
-      </article>
-      <p className="sel__all"><a href="#projets" onClick={go('projets')}>Les {PROJECTS.length} projets →</a></p>
-    </section>
-  )
-}
-
-/* ---------- Savoir-faire : démonstrations ---------- */
 const SKILLS = [
   { k: 'Développer', d: 'Du code qui s’écrit, une interface qui répond.', tools: ['JavaScript', 'PHP', 'MySQL', 'WordPress', 'React'], proofs: ['wordpress-mythologie', 'optimisation-web', 'stage-buissonnets'], demo: <CodeWindow /> },
   { k: 'Concevoir', d: 'Une courbe, une maquette, une identité. Attrape une poignée et déplace-la.', tools: ['Figma', 'Illustrator', 'Photoshop'], proofs: ['figma-kore', 'affiche-vr', 'palmarosa'], demo: <BezierEditor interactive /> },
   { k: 'Animer', d: 'Du montage à la courbe d’animation, image par image.', tools: ['After Effects', 'Premiere Pro'], proofs: ['kill-bill', 'pub-montre', 'marathon-gumover'], demo: <div className="sk__stack"><Timeline /><Keyframes /></div> },
   { k: 'Expérimenter', d: 'De la 3D, des petits jeux, des idées pas toujours raisonnables. Fais tourner l’objet.', tools: ['Unity', 'C#', 'Phaser', 'Blender'], proofs: ['phaserverse', 'trench-hero', 'vr-spatiale'], demo: <Wireframe interactive />, tour: true },
 ]
+
 
 export function Skills({ onOpen, onTour, onPrefetch, compact }) {
   const [on, setOn] = useState(0)
@@ -105,7 +45,7 @@ export function Skills({ onOpen, onTour, onPrefetch, compact }) {
   return (
     <section id="savoir-faire" className="skills" ref={ref} aria-labelledby="sk-h">
       <div className="wrap-x">
-        <h2 id="sk-h" className="sk__h" data-a="chars"><Chars text="Ce que je sais faire" /></h2>
+        <h2 id="sk-h" className="sk__h"><Chars text="Ce que je sais faire" /></h2>
         <p className="sk__lead" data-a="rise">Plutôt que d’aligner des logos, voilà ce que ça donne.</p>
         <ul className="sk__list">
           {SKILLS.map((s, i) => (
@@ -135,38 +75,18 @@ export function Skills({ onOpen, onTour, onPrefetch, compact }) {
 }
 
 /* ---------- Parcours : l'avion vers le Canada ---------- */
-const Leaf = ({ className }) => <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2 4 2-1-.5 5 3.5-2-1 4 4-1-2 4 2 1-9 2v5h-2v-5l-9-2 2-1-2-4 4 1-1-4 3.5 2L8 4l2 1z" /></svg>
-const Plane = () => <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 14L30 2 20 30l-6-11z" /><path d="M14 19L30 2" className="fold" /></svg>
 
 export function Journey() {
   const ref = useRef(null)
   useAnimations(ref)
-  useEffect(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const root = ref.current, track = root.querySelector('.jr__track'), plane = root.querySelector('.jr__plane')
-      const st = { trigger: track, start: 'top 65%', end: 'bottom 65%', scrub: 0.5 }
-      const amp = () => (innerWidth > 900 ? 70 : 10)
-      gsap.fromTo(plane, { top: '0%' }, { top: '100%', ease: 'none', scrollTrigger: { ...st, onUpdate: (self) => {
-        const p = self.progress, a = amp()
-        gsap.set(plane, { x: Math.sin(p * Math.PI * 7) * a, rotate: 160 + Math.cos(p * Math.PI * 7) * 18 })
-      } } })
-      gsap.to(root.querySelector('.jr__line i'), { scaleY: 1, ease: 'none', scrollTrigger: st })
-      root.querySelectorAll('.jr__leaf').forEach((l, i) => gsap.fromTo(l, { y: 0, rotate: 0 }, { y: (i % 2 ? -1 : 1) * 160, rotate: (i % 2 ? -1 : 1) * 160, ease: 'none', scrollTrigger: { trigger: '.jr__canada', start: 'top bottom', end: 'bottom top', scrub: 1 } }))
-      root.querySelectorAll('.jr__step').forEach((s) => gsap.from(s, { opacity: 0, y: 40, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: s, start: 'top 85%' } }))
-    })
-    return () => mm.revert()
-  }, [])
   return (
     <section id="parcours" className="journey" ref={ref} aria-labelledby="jr-h">
       <div className="wrap-x">
-        <h2 id="jr-h" className="jr__h" data-a="chars"><Chars text="Mon parcours" /></h2>
+        <h2 id="jr-h" className="jr__h"><Chars text="Mon parcours" /></h2>
         <ol className="jr__track">
           <li className="jr__line" aria-hidden="true"><i /></li>
-          <li className="jr__plane" aria-hidden="true"><Plane /></li>
           {JOURNEY.map((s, i) => (
-            <li key={s.title} className={`jr__step${i % 2 ? ' is-r' : ''}${s.canada ? ' jr__canada' : ''}${s.next ? ' is-next' : ''}`}>
-              {s.canada && [0, 1, 2, 3].map((n) => <Leaf key={n} className={`jr__leaf jr__leaf--${n}`} />)}
+            <li key={s.title} data-a="rise" className={`jr__step${i % 2 ? ' is-r' : ''}${s.canada ? ' jr__canada' : ''}${s.next ? ' is-next' : ''}`}>
               <time>{s.when}</time>
               <h3>{s.title}</h3>
               <p className="jr__place">{s.place}</p>
@@ -186,9 +106,9 @@ export function About() {
   return (
     <section id="apropos" className="about" ref={ref} aria-labelledby="ab-h">
       <div className="wrap-x">
-        <h2 id="ab-h" className="ab__h" data-a="chars"><Chars text="À propos" /></h2>
+        <h2 id="ab-h" className="ab__h"><Chars text="À propos" /></h2>
         <div className="ab__grid">
-          <figure className="ab__photo" data-a="wipe"><img src={`${BASE}about/pierre.webp`} alt="Pierre Frenzel" width="720" height="987" loading="lazy" decoding="async" /></figure>
+          <figure className="ab__photo"><img src={`${BASE}about/pierre.webp`} alt="Pierre Frenzel" width="720" height="987" loading="lazy" decoding="async" /></figure>
           <div className="ab__text">
             <p className="ab__big" data-a="rise">Curieux de tout, toujours en train d’essayer quelque chose de nouveau.</p>
             <p data-a="rise">Je suis en troisième année de BUT Métiers du Multimédia et de l’Internet (MMI) à l’IUT de Béziers. Mon semestre 5 s’est déroulé au Cégep de Saint-Jérôme, au Canada ; le semestre 6 se passe en France, avec un stage {INTERNSHIP}.</p>
@@ -214,49 +134,34 @@ export function About() {
 }
 
 /* ---------- Index des projets ---------- */
-export function ProjectIndex({ onOpen }) {
+export function ProjectGrid({ onOpen }) {
   const [cat, setCat] = useState('all')
-  const [hover, setHover] = useState(null)
   const ref = useRef(null)
-  const prev = useRef(null)
   useAnimations(ref)
   const list = PROJECTS.filter((p) => cat === 'all' || p.cats.includes(cat))
   const count = (id) => (id === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.cats.includes(id)).length)
-
-  useEffect(() => {
-    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
-    const x = gsap.quickTo(prev.current, 'x', { duration: 0.45, ease: 'power3' })
-    const y = gsap.quickTo(prev.current, 'y', { duration: 0.45, ease: 'power3' })
-    const move = (e) => { x(e.clientX + 24); y(e.clientY - 110) }
-    window.addEventListener('pointermove', move)
-    return () => window.removeEventListener('pointermove', move)
-  }, [])
-
   return (
-    <section id="projets" className="index" ref={ref} aria-labelledby="ix-h">
+    <section id="projets" className="projects" ref={ref} aria-labelledby="pg-h">
       <div className="wrap-x">
-        <h2 id="ix-h" className="ix__h" data-a="chars"><Chars text="Tous les projets" /></h2>
-        <p className="ix__lead" data-a="rise">{PROJECTS.length} réalisations pendant mes trois années de BUT MMI, en solo ou en équipe. Clique sur une ligne pour ouvrir la fiche.</p>
-        <div className="ix__filters" role="group" aria-label="Filtrer par catégorie">
+        <h2 id="pg-h" className="pg__h">Projets</h2>
+        <p className="pg__lead">{PROJECTS.length} réalisations pendant mes trois années de BUT MMI, en solo ou en équipe.</p>
+        <div className="pg__filters" role="group" aria-label="Filtrer par catégorie">
           {CATEGORIES.map((c) => (
             <button key={c.id} aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.label}<sup>{count(c.id)}</sup></button>
           ))}
         </div>
-        <ul className="ix__list">
+        <ul className="pg__grid">
           {list.map((p, i) => (
             <li key={p.id}>
-              <button className="ix__row" onClick={() => onOpen(p.id)} onPointerEnter={() => setHover(p)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(p)} onBlur={() => setHover(null)}>
-                <span className="ix__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span className="ix__t">{p.title.split('—')[0].trim()}<small>{p.title.includes('—') ? p.title.split('—').slice(1).join('—').trim() : ''}</small></span>
-                <span className="ix__c">{p.cats.map((c) => CATEGORY_LABEL[c]).join(' · ')}</span>
-                <span className="ix__y">{year(p)}</span>
-                <img className="ix__thumb" src={p.thumb} alt="" width="800" height="450" loading="lazy" decoding="async" />
+              <button className="pcard" onClick={() => onOpen(p.id)}>
+                <img src={p.thumb} alt="" width="800" height="450" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+                <span className="pcard__t">{p.title.split('—')[0].trim()}</span>
+                <span className="pcard__m">{meta(p)}</span>
               </button>
             </li>
           ))}
         </ul>
       </div>
-      <div className={`ix__prev${hover ? ' is-on' : ''}`} ref={prev} aria-hidden="true">{hover && <img src={hover.thumb} alt="" />}</div>
     </section>
   )
 }
@@ -272,7 +177,7 @@ export function Contact({ onLegal }) {
   return (
     <section id="contact" className="contact" ref={ref} aria-labelledby="ct-h">
       <div className="wrap-x">
-        <h2 id="ct-h" className="ct__h" data-a="chars"><Chars text="Et si on créait quelque chose ensemble ?" /></h2>
+        <h2 id="ct-h" className="ct__h"><Chars text="Et si on créait quelque chose ensemble ?" /></h2>
         <div className="ct__grid">
           <ul className="ct__links">
             <li><a href={`mailto:${CONTACT_INFO.email}`}><small>E-mail</small>{CONTACT_INFO.email}</a></li>

@@ -50,3 +50,11 @@ Dossier `docs/refonte/` : `fin_d_*` (desktop 1440×900), `fin_m_*` (mobile 390×
 - `LEGAL.host` non renseigné.
 - Test réel sur appareils tactiles et Safari non fait.
 - Audit de contraste fait à l'œil, pas avec un outil.
+
+## 7. Ajustements après retour utilisateur (14 déc., 12h)
+Retour : trop d'animations et d'éléments, barre de navigation pleine largeur, projets en grille.
+- Projets : sélection éditoriale et index typographique remplacés par une grille uniforme des 23 projets (3 colonnes, 2 en tablette, 1 en mobile) avec filtres par catégorie. Fiche en modale inchangée.
+- Navigation : barre pleine largeur collée en bas de l'écran (fond vert profond, actif citron, filet citron en haut).
+- Animations : une seule animation d'apparition (fondu + glissement de 20 px). Supprimés : lettres animées, avion et feuilles au scroll, parallaxe souris, sortie de l'affiche au scroll, zooms et révélations des images.
+- Éléments : affiche réduite à 3 widgets (code, Bézier, timeline). Retirés de l'affiche : images-clés, objet 3D fil de fer, miniature Trench Hero. Les démos fil de fer et images-clés restent dans la section compétences.
+- Parcours : ligne et étapes statiques, sans avion ni feuilles.

@@ -1,9 +1,9 @@
 // Contenu du site. Sources : CV de Pierre (PDF) et README du dossier « portfolio 3d - content ».
 // Dock flottant : les sections « selection » et « savoir-faire » comptent pour l'accueil.
 export const NAV = [
-  { id: 'accueil', label: 'Accueil', also: ['selection', 'savoir-faire'] },
+  { id: 'accueil', label: 'Accueil', also: [] },
   { id: 'projets', label: 'Projets', also: [] },
-  { id: 'apropos', label: 'À propos', also: ['parcours'] },
+  { id: 'apropos', label: 'À propos', also: ['savoir-faire', 'parcours'] },
   { id: 'contact', label: 'Contact', also: [] },
 ]
 
