@@ -72,3 +72,10 @@ Retour : trop d'animations et d'éléments, barre de navigation pleine largeur, 
 - Responsive : le cadrage de la caméra s'adapte au format. Sans WebGL ou au clavier : liste de boutons équivalente.
 - Post-it de la visite 3D : gribouillis à l'encre ajouté par texture au runtime (`src/utils/postitScribble.js`), le GLB n'est pas modifié.
 - À propos : « Permis et brevets » détaillé (permis B, A2, côtier, plongeur niveau 1, BNSSA et PSE2 avec leur statut).
+
+## 10. Troisième série d'ajustements (14 déc., 16h40)
+- Accueil : fenêtre de code retirée (peu lisible pour un visiteur), remplacée par l'objet fil de fer. Trois éléments : fil de fer, courbe de Bézier, timeline.
+- Bibliothèque : composition large sur ordinateur (meuble sur toute la largeur, livres de remplissage) et composition étroite sur téléphone. Les livres de compétences ne renvoient plus vers des projets.
+- Parcours : défilement horizontal épinglé (GSAP ScrollTrigger). Un avion traverse l'écran pendant l'étape du Canada, avec des feuilles d'érable. Sans animation (reduced motion), simple bande défilante.
+- Titres de Contact, À propos, Projets et Compétences réduits.
+- Visite 3D : habillage d'affiche sur l'écran d'intro (disque citron, carte lavande, arc, croix).

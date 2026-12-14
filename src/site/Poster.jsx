@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { gsap, ScrollTrigger } from '../utils/gsap'
-import { BezierEditor, CodeWindow, Timeline } from './widgets'
+import { BezierEditor, Timeline, Wireframe } from './widgets'
 import { INTERNSHIP } from './data'
 
 const BASE = import.meta.env.BASE_URL
@@ -34,7 +34,7 @@ export default function Poster({ go, onOpen }) {
         <span className="poster__l2" aria-hidden="true">{letters('Frenzel')}</span>
       </h1>
 
-      <div className="w w--code" data-depth="1.2"><CodeWindow /></div>
+      <div className="w w--wire" data-depth="0.8"><Wireframe /></div>
       <div className="w w--bez" data-depth="1.5"><BezierEditor /></div>
       <div className="w w--tl" data-depth="1"><Timeline /></div>
 

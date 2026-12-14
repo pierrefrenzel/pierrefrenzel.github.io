@@ -8,7 +8,7 @@ import { FONTS } from '../config/assets'
 // Les objets sont cliquables ; la scène ne gère que l'affichage, le reste (fenêtres, liens) est dans sections.jsx.
 
 const C = { forest: '#243C36', cream: '#F8F7F2', mint: '#D8EDDF', lav: '#C9C7F5', lime: '#D9ED91', sage: '#b7dcc3', lavD: '#9d9ae0' }
-const W = 3.7, H = 4.35, D = 0.62, T = 0.1, IW = W - 2 * T
+const H = 4.35, D = 0.62, T = 0.1
 const fA = -2.15, fB = -0.85, fC = 0.8 // dessus des étagères (bas, milieu, haut)
 const CY = -0.075 // centre vertical du meuble
 
@@ -41,7 +41,9 @@ function Hot({ id, label, onHover, onPick, children, lift = 0.05, ...props }) {
 }
 
 /* ---------- Meuble ---------- */
-function Unit() {
+function Unit({ W, wide }) {
+  const IW = W - 2 * T
+  const dC = wide ? -0.6 : 0.75, dA = wide ? -1.2 : -0.35
   const side = (x) => (
     <mesh position={[x, CY, 0]} castShadow receiveShadow><boxGeometry args={[T, H, D]} />{mat(C.forest)}</mesh>
   )
@@ -53,8 +55,8 @@ function Unit() {
       {side(-(W - T) / 2)}{side((W - T) / 2)}
       {plank(fA - 0.1)}{plank(fB - 0.1)}{plank(fC - 0.1)}{plank(2.0)}
       <mesh position={[0, CY, -D / 2 + 0.015]} receiveShadow><boxGeometry args={[IW, H, 0.03]} />{mat(C.mint)}</mesh>
-      <mesh position={[0.75, (fC + 2.0) / 2, 0]} castShadow receiveShadow><boxGeometry args={[0.07, 2.0 - fC, D]} />{mat(C.forest)}</mesh>
-      <mesh position={[-0.35, (fA + fB - 0.1) / 2, 0]} castShadow receiveShadow><boxGeometry args={[0.07, fB - 0.1 - fA, D]} />{mat(C.forest)}</mesh>
+      <mesh position={[dC, (fC + 2.0) / 2, 0]} castShadow receiveShadow><boxGeometry args={[0.07, 2.0 - fC, D]} />{mat(C.forest)}</mesh>
+      <mesh position={[dA, (fA + fB - 0.1) / 2, 0]} castShadow receiveShadow><boxGeometry args={[0.07, fB - 0.1 - fA, D]} />{mat(C.forest)}</mesh>
     </group>
   )
 }
@@ -93,6 +95,30 @@ function Book({ i, x, label, active, onHover, onPick }) {
   )
 }
 
+function Fillers({ from, to, floor, seed = 1 }) {
+  const list = useMemo(() => {
+    let r = seed * 9301 + 49297
+    const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280)
+    const cols = [C.lav, C.lime, C.cream, C.sage, C.forest, C.lavD]
+    const out = []
+    let x = from
+    while (true) {
+      const w = 0.2 + rnd() * 0.14, h = 0.8 + rnd() * 0.45
+      if (x + w > to) break
+      out.push({ x: x + w / 2, w, h, c: cols[Math.floor(rnd() * cols.length)], tilt: 0 })
+      x += w + 0.02
+    }
+    if (out.length) out[out.length - 1].tilt = 0.14
+    return out
+  }, [from, to, seed])
+  return list.map((b, i) => (
+    <group key={i} position={[b.x + (b.tilt ? 0.05 : 0), floor + b.h / 2 - (b.tilt ? 0.01 : 0), 0]} rotation={[0, 0, -b.tilt]}>
+      <RoundedBox args={[b.w, b.h, 0.36]} radius={0.02} smoothness={3} castShadow receiveShadow>{mat(b.c)}</RoundedBox>
+      {[-1, 1].map((k) => <mesh key={k} position={[0, k * (b.h / 2 - 0.11), 0.186]}><boxGeometry args={[b.w - 0.02, 0.016, 0.004]} />{mat(b.c === C.forest ? C.lime : C.forest)}</mesh>)}
+    </group>
+  ))
+}
+
 function Flat({ label, y, x = 0, w, c, tc, rot = 0, id, onHover, onPick }) {
   return (
     <Hot id={id} label={label} onHover={onHover} onPick={onPick} position={[x, y, 0]} rotation={[0, rot, 0]} lift={0.02}>
@@ -113,7 +139,7 @@ function Rod({ from, to, r = 0.016, color = C.forest }) {
   return <mesh position={pos} quaternion={quat} castShadow><cylinderGeometry args={[r, r, len, 12]} />{mat(color)}</mesh>
 }
 
-function Lamp({ lit, onHover, onPick }) {
+function Lamp({ lit, onHover, onPick, x }) {
   const light = useRef()
   const bulb = useRef()
   useFrame((_, dt) => {
@@ -121,7 +147,6 @@ function Lamp({ lit, onHover, onPick }) {
     light.current.intensity += ((lit ? 7 : 0) - light.current.intensity) * k
     bulb.current.material.emissiveIntensity += ((lit ? 2.2 : 0) - bulb.current.material.emissiveIntensity) * k
   })
-  const x = -1.15
   return (
     <>
       <Hot id="lamp" label={lit ? 'Éteindre la lampe' : 'Allumer la lampe'} onHover={onHover} onPick={onPick} position={[x, fC, 0]} lift={0.01}>
@@ -143,7 +168,7 @@ function Lamp({ lit, onHover, onPick }) {
   )
 }
 
-function Plant({ onHover, onPick, sway }) {
+function Plant({ onHover, onPick, sway, x }) {
   const g = useRef()
   const t0 = useRef(-10)
   useEffect(() => { if (sway) t0.current = performance.now() / 1000 }, [sway])
@@ -156,7 +181,7 @@ function Plant({ onHover, onPick, sway }) {
     [-0.05, 0.0, 1.0, C.sage, 0.3], [0.06, 0.0, -1.05, C.lime, 0.3],
   ]
   return (
-    <Hot id="plant" label="Plante" onHover={onHover} onPick={onPick} position={[1.32, fC, 0]} lift={0.015}>
+    <Hot id="plant" label="Plante" onHover={onHover} onPick={onPick} position={[x, fC, 0]} lift={0.015}>
       <mesh position={[0, 0.12, 0]} castShadow receiveShadow><cylinderGeometry args={[0.15, 0.11, 0.24, 24]} />{mat(C.lav)}</mesh>
       <mesh position={[0, 0.245, 0]}><cylinderGeometry args={[0.152, 0.152, 0.03, 24]} />{mat(C.lavD)}</mesh>
       <group ref={g} position={[0, 0.25, 0]}>
@@ -172,10 +197,10 @@ function Plant({ onHover, onPick, sway }) {
   )
 }
 
-function Frame() {
+function Frame({ x }) {
   const tri = useMemo(() => { const s = new THREE.Shape(); s.moveTo(-0.24, -0.17); s.lineTo(-0.04, 0.05); s.lineTo(0.08, -0.06); s.lineTo(0.14, -0.02); s.lineTo(0.24, -0.17); return s }, [])
   return (
-    <group position={[0.18, fC + 0.3, -0.1]} rotation={[-0.08, 0.1, 0.05]}>
+    <group position={[x, fC + 0.3, -0.1]} rotation={[-0.08, 0.1, 0.05]}>
       <RoundedBox args={[0.62, 0.5, 0.05]} radius={0.015} smoothness={3} castShadow receiveShadow>{mat(C.forest)}</RoundedBox>
       <mesh position={[0, 0, 0.027]}><planeGeometry args={[0.5, 0.38]} />{mat(C.lav)}</mesh>
       <mesh position={[0.13, 0.08, 0.03]}><circleGeometry args={[0.07, 24]} />{mat(C.lime)}</mesh>
@@ -184,7 +209,7 @@ function Frame() {
   )
 }
 
-function Globe({ onHover, onPick, reduced }) {
+function Globe({ onHover, onPick, reduced, x }) {
   const ball = useRef()
   const tex = useMemo(() => {
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256
@@ -198,7 +223,7 @@ function Globe({ onHover, onPick, reduced }) {
   }, [])
   useFrame((_, dt) => { if (!reduced) ball.current.rotation.y += dt * 0.35 })
   return (
-    <Hot id="globe" label="Mon parcours" onHover={onHover} onPick={onPick} position={[0.95, fB, 0]} lift={0.02}>
+    <Hot id="globe" label="Mon parcours" onHover={onHover} onPick={onPick} position={[x, fB, 0]} lift={0.02}>
       <mesh position={[0, 0.03, 0]} castShadow receiveShadow><cylinderGeometry args={[0.17, 0.2, 0.06, 32]} />{mat(C.forest)}</mesh>
       <Rod from={[0, 0.05, 0]} to={[0, 0.25, 0]} r={0.02} />
       <group position={[0, 0.58, 0]} rotation={[0, 0, 0.4]}>
@@ -209,16 +234,16 @@ function Globe({ onHover, onPick, reduced }) {
   )
 }
 
-function Vase() {
+function Vase({ x, floor }) {
   const pts = useMemo(() => [[0.001, 0], [0.1, 0], [0.14, 0.12], [0.12, 0.26], [0.05, 0.34], [0.05, 0.46], [0.07, 0.48], [0.001, 0.48]].map(([x, y]) => new THREE.Vector2(x, y)), [])
-  return <mesh position={[-0.7, fA, 0]} castShadow receiveShadow><latheGeometry args={[pts, 32]} />{mat(C.lav)}</mesh>
+  return <mesh position={[x, floor, 0]} castShadow receiveShadow><latheGeometry args={[pts, 32]} />{mat(C.lav)}</mesh>
 }
 
-function Cube({ onHover, onPick, reduced }) {
+function Cube({ onHover, onPick, reduced, x }) {
   const m = useRef()
   useFrame((_, dt) => { if (!reduced) m.current.rotation.y += dt * 0.5 })
   return (
-    <Hot id="tour" label="Visiter mon bureau en 3D" onHover={onHover} onPick={onPick} position={[-1.3, fA + 0.3, 0]} lift={0.03}>
+    <Hot id="tour" label="Visiter mon bureau en 3D" onHover={onHover} onPick={onPick} position={[x, fA + 0.3, 0]} lift={0.03}>
       <mesh position={[0, -0.15, 0]} castShadow receiveShadow><cylinderGeometry args={[0.2, 0.22, 0.1, 32]} />{mat(C.forest)}</mesh>
       <mesh ref={m} rotation={[0.4, 0.3, 0]} castShadow><icosahedronGeometry args={[0.24, 0]} /><meshStandardMaterial color={C.lime} roughness={0.5} flatShading /></mesh>
     </Hot>
@@ -271,15 +296,14 @@ function Drone({ reduced }) {
 }
 
 /* ---------- Caméra : cadrage selon le format, léger relief à la souris ---------- */
-function Rig({ reduced }) {
+function Rig({ reduced, W, wide }) {
   const { camera, size } = useThree()
   useFrame((s) => {
     const aspect = size.width / size.height
     const half = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)
-    const d = Math.max((H * 1.14) / 2 / half, (W * 1.12) / 2 / half / aspect)
-    const wide = aspect > 1.35
-    const shiftX = wide ? -Math.min(0.26, (aspect - 1.35) * 0.3) * 2 * d * half * aspect : 0
-    const shiftY = wide ? 0.03 * H : 0.1 * H
+    const d = Math.max((H * (wide ? 1.36 : 1.2)) / 2 / half, (W * 1.06) / 2 / half / aspect)
+    const shiftX = 0
+    const shiftY = wide ? 0.1 * H : 0.1 * H
     const px = reduced ? 0 : s.pointer.x * 0.22, py = reduced ? 0 : s.pointer.y * 0.1
     camera.position.x += (shiftX + px - camera.position.x) * 0.06
     camera.position.y += (CY + shiftY + py - camera.position.y) * 0.06
@@ -306,16 +330,27 @@ function Lights({ lit }) {
 
 export default function Library3D({ active, activeBook, lit, sway, compact, reduced, onPick }) {
   const [tip, setTip] = useState(null)
+  const [wide, setWide] = useState(false)
   const wrap = useRef(null)
   const tipEl = useRef(null)
+  useEffect(() => {
+    const ro = new ResizeObserver(([e]) => setWide(e.contentRect.width / e.contentRect.height > 1.2))
+    ro.observe(wrap.current)
+    return () => ro.disconnect()
+  }, [])
   const move = (e) => {
     if (!tipEl.current || !wrap.current) return
     const r = wrap.current.getBoundingClientRect()
     tipEl.current.style.transform = `translate(${e.clientX - r.left + 16}px, ${e.clientY - r.top + 16}px)`
   }
   const labels = ['Développer', 'Concevoir', 'Animer', 'Expérimenter']
+  // Deux compositions : étroite (téléphone, portrait) et large (ordinateur, paysage).
+  const W = wide ? 7.4 : 3.7
+  const L = wide
+    ? { lamp: -3.0, frame: -1.65, plant: 0.3, books: -3.45, globe: 1.3, vase: -2.1, vaseFloor: fA, cube: -3.0, cam: 0.0, pad: 1.2, drone: 2.4 }
+    : { lamp: -1.15, frame: 0.18, plant: 1.32, books: -1.55, globe: 0.95, vase: -0.7, vaseFloor: fA, cube: -1.3, cam: 0.05, pad: 0.78, drone: 1.4 }
   const xs = []
-  let cx = -1.55
+  let cx = L.books
   BOOKS.forEach((b) => { xs.push(cx + b.w / 2); cx += b.w + 0.025 })
   const hobby = { id: 'hobbies', onHover: setTip, onPick }
   return (
@@ -328,21 +363,33 @@ export default function Library3D({ active, activeBook, lit, sway, compact, redu
         gl={{ antialias: true, alpha: true }}
         onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping }}
       >
-        <Rig reduced={reduced} />
+        <Rig reduced={reduced} W={W} wide={wide} />
         <Lights lit={lit} />
-        <Unit />
-        <Lamp lit={lit} onHover={setTip} onPick={onPick} />
-        <Frame />
-        <Plant onHover={setTip} onPick={onPick} sway={sway} />
+        <Unit W={W} wide={wide} />
+        <Lamp lit={lit} onHover={setTip} onPick={onPick} x={L.lamp} />
+        <Frame x={L.frame} />
+        <Plant onHover={setTip} onPick={onPick} sway={sway} x={L.plant} />
         {labels.map((l, i) => <Book key={l} i={i} x={xs[i]} label={l} active={activeBook === i} onHover={setTip} onPick={onPick} />)}
-        <Globe onHover={setTip} onPick={onPick} reduced={reduced} />
-        <Flat id="projets" label="Projets" x={1.42} y={fB + 0.06} w={0.62} c={C.forest} tc={C.lime} rot={0.05} onHover={setTip} onPick={onPick} />
-        <Flat id="contact" label="Contact" x={1.4} y={fB + 0.18} w={0.56} c={C.lime} tc={C.forest} rot={-0.08} onHover={setTip} onPick={onPick} />
-        <Vase />
-        {!compact && <Cube onHover={setTip} onPick={onPick} reduced={reduced} />}
-        <Hot {...hobby} label="Photo et vidéo" position={[0.05, fA, 0.02]} lift={0.02}><Camera /></Hot>
-        <Hot {...hobby} label="Jeux vidéo" position={[0.78, fA + 0.12, 0.08]} lift={0.02}><Pad /></Hot>
-        <Hot {...hobby} label="Drone FPV" position={[1.4, fA, 0.02]} lift={0.02}><Drone reduced={reduced} /></Hot>
+        <Globe onHover={setTip} onPick={onPick} reduced={reduced} x={L.globe} />
+        {wide ? (
+          <>
+            <Fillers from={cx + 0.05} to={L.globe - 0.55} floor={fB} seed={3} />
+            <Fillers from={L.globe + 0.6} to={3.5} floor={fB} seed={7} />
+            <Flat id="projets" label="Projets" x={1.9} y={fC + 0.06} w={0.62} c={C.forest} tc={C.lime} rot={0.05} onHover={setTip} onPick={onPick} />
+            <Flat id="contact" label="Contact" x={1.88} y={fC + 0.18} w={0.56} c={C.lime} tc={C.forest} rot={-0.08} onHover={setTip} onPick={onPick} />
+            <Vase x={2.9} floor={fC} />
+          </>
+        ) : (
+          <>
+            <Flat id="projets" label="Projets" x={1.42} y={fB + 0.06} w={0.62} c={C.forest} tc={C.lime} rot={0.05} onHover={setTip} onPick={onPick} />
+            <Flat id="contact" label="Contact" x={1.4} y={fB + 0.18} w={0.56} c={C.lime} tc={C.forest} rot={-0.08} onHover={setTip} onPick={onPick} />
+          </>
+        )}
+        <Vase x={L.vase} floor={L.vaseFloor} />
+        {!compact && <Cube onHover={setTip} onPick={onPick} reduced={reduced} x={L.cube} />}
+        <Hot {...hobby} label="Photo et vidéo" position={[L.cam, fA, 0.02]} lift={0.02}><Camera /></Hot>
+        <Hot {...hobby} label="Jeux vidéo" position={[L.pad, fA + 0.12, 0.08]} lift={0.02}><Pad /></Hot>
+        <Hot {...hobby} label="Drone FPV" position={[L.drone, fA, 0.02]} lift={0.02}><Drone reduced={reduced} /></Hot>
       </Canvas>
       <div className="lib3d__tip" ref={tipEl} style={{ opacity: tip ? 1 : 0 }} aria-hidden="true">{tip}</div>
     </div>

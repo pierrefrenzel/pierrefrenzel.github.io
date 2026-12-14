@@ -116,8 +116,6 @@ export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
           <p className="sk__d">{s.d}</p>
           <div className="sk__demo">{s.demo}</div>
           <ul className="sk__tools">{s.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-          <p className="sk__pl">Dans mes projets</p>
-          <ul className="sk__proofs">{s.proofs.map((id) => <li key={id}><button onClick={() => { setPop(null); onOpen(id) }}>{SHORT[id] || byId(id).title.split('—')[0].trim()} ↗</button></li>)}</ul>
         </Pop>
       )}
       {pop === 'hobbies' && (
@@ -130,27 +128,48 @@ export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
   )
 }
 
-/* ---------- Parcours : l'avion vers le Canada ---------- */
+/* ---------- Parcours : défilement horizontal, avion vers le Canada ---------- */
+const Leaf = ({ className }) => <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2 4 2-1-.5 5 3.5-2-1 4 4-1-2 4 2 1-9 2v5h-2v-5l-9-2 2-1-2-4 4 1-1-4 3.5 2L8 4l2 1z" /></svg>
+const Plane = () => <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 20 L62 2 L40 38 L30 24 Z" /><path d="M30 24 L62 2" className="fold" /><path d="M30 24 L28 36 L40 38" className="fold" /></svg>
 
 export function Journey() {
   const ref = useRef(null)
-  useAnimations(ref)
+  const track = useRef(null)
+  useEffect(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const root = ref.current, tr = track.current
+      root.classList.add('is-pinned')
+      const dist = () => Math.max(0, tr.scrollWidth - root.clientWidth + 48)
+      const trig = { trigger: root, start: 'top top', end: () => `+=${dist()}`, invalidateOnRefresh: true }
+      const move = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { ...trig, pin: true, scrub: 0.6, anticipatePin: 1 } })
+      gsap.fromTo(root.querySelector('.jr__bar i'), { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { ...trig, scrub: 0.6 } })
+      const ca = root.querySelector('.jr__canada')
+      // L'avion traverse l'écran pendant que l'étape du Canada passe.
+      gsap.fromTo(root.querySelector('.jr__plane'), { x: () => -innerWidth * 0.25, y: 40, rotate: 6 }, { x: () => innerWidth * 1.05, y: -40, rotate: -5, ease: 'none', scrollTrigger: { trigger: ca, containerAnimation: move, start: 'left 100%', end: 'right 0%', scrub: true } })
+      root.querySelectorAll('.jr__leaf').forEach((l, i) => gsap.fromTo(l, { y: -20, rotate: 0 }, { y: 60 + i * 30, rotate: (i % 2 ? -1 : 1) * 120, ease: 'none', scrollTrigger: { trigger: ca, containerAnimation: move, start: 'left 90%', end: 'right 10%', scrub: true } }))
+      return () => root.classList.remove('is-pinned')
+    })
+    return () => mm.revert()
+  }, [])
   return (
     <section id="parcours" className="journey" ref={ref} aria-labelledby="jr-h">
-      <div className="wrap-x">
-        <h2 id="jr-h" className="jr__h"><Chars text="Mon parcours" /></h2>
-        <ol className="jr__track">
-          <li className="jr__line" aria-hidden="true"><i /></li>
-          {JOURNEY.map((s, i) => (
-            <li key={s.title} data-a="rise" className={`jr__step${i % 2 ? ' is-r' : ''}${s.canada ? ' jr__canada' : ''}${s.next ? ' is-next' : ''}`}>
+      <div className="wrap-x"><h2 id="jr-h" className="jr__h">Mon parcours</h2></div>
+      <div className="jr__plane" aria-hidden="true"><Plane /></div>
+      <div className="jr__scroller" tabIndex={0} role="region" aria-label="Étapes de mon parcours, défilement horizontal">
+        <ol className="jr__track" ref={track}>
+          {JOURNEY.map((s) => (
+            <li key={s.title} className={`jr__step${s.canada ? ' jr__canada' : ''}${s.next ? ' is-next' : ''}`}>
+              {s.canada && [0, 1].map((n) => <Leaf key={n} className={`jr__leaf jr__leaf--${n}`} />)}
               <time>{s.when}</time>
               <h3>{s.title}</h3>
               <p className="jr__place">{s.place}</p>
-              <p>{s.text}</p>
+              <p className="jr__txt">{s.text}</p>
             </li>
           ))}
         </ol>
       </div>
+      <div className="jr__bar" aria-hidden="true"><i /></div>
     </section>
   )
 }
