@@ -144,8 +144,8 @@ function Lamp({ lit, onHover, onPick, x }) {
   const bulb = useRef()
   useFrame((_, dt) => {
     const k = 1 - Math.pow(0.002, dt)
-    light.current.intensity += ((lit ? 7 : 0) - light.current.intensity) * k
-    bulb.current.material.emissiveIntensity += ((lit ? 2.2 : 0) - bulb.current.material.emissiveIntensity) * k
+    light.current.intensity += ((lit ? 2.6 : 0) - light.current.intensity) * k
+    bulb.current.material.emissiveIntensity += ((lit ? 1.2 : 0) - bulb.current.material.emissiveIntensity) * k
   })
   return (
     <>
@@ -163,7 +163,7 @@ function Lamp({ lit, onHover, onPick, x }) {
           <mesh ref={bulb} position={[0, -0.06, 0]}><sphereGeometry args={[0.07, 20, 20]} /><meshStandardMaterial color="#fffbe6" emissive="#fff3b0" emissiveIntensity={0} /></mesh>
         </group>
       </Hot>
-      <pointLight ref={light} position={[x + 0.6, fC + 0.7, 0.12]} color="#fff2c4" intensity={0} distance={7} decay={1.6} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} />
+      <pointLight ref={light} position={[x + 0.6, fC + 0.7, 0.12]} color="#fff2c4" intensity={0} distance={4.5} decay={2} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} />
     </>
   )
 }
@@ -263,6 +263,20 @@ function Camera() {
   )
 }
 
+// Boîtier de CD posé, le disque dépasse un peu.
+function Cd() {
+  return (
+    <group rotation={[-0.16, 0.35, 0]}>
+      <mesh position={[0.05, 0.25, -0.02]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.15, 0.15, 0.008, 48]} /><meshStandardMaterial color="#e9ecef" roughness={0.15} metalness={0.6} /></mesh>
+      <mesh position={[0.05, 0.25, -0.014]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.05, 0.05, 0.01, 32]} />{mat(C.lime)}</mesh>
+      <RoundedBox args={[0.34, 0.34, 0.035]} radius={0.01} smoothness={2} position={[0, 0.17, 0]} castShadow receiveShadow>{mat(C.lav)}</RoundedBox>
+      <mesh position={[-0.135, 0.17, 0.019]}><planeGeometry args={[0.03, 0.32]} />{mat(C.forest)}</mesh>
+      <mesh position={[0.02, 0.17, 0.019]}><planeGeometry args={[0.2, 0.2]} />{mat(C.cream)}</mesh>
+      <mesh position={[0.02, 0.17, 0.02]}><circleGeometry args={[0.05, 3]} />{mat(C.forest)}</mesh>
+    </group>
+  )
+}
+
 function Pad() {
   return (
     <group rotation={[-0.5, -0.25, 0]}>
@@ -317,8 +331,8 @@ function Lights({ lit }) {
   const hemi = useRef(), dir = useRef()
   useFrame((_, dt) => {
     const k = 1 - Math.pow(0.003, dt)
-    hemi.current.intensity += ((lit ? 1.9 : 1.55) - hemi.current.intensity) * k
-    dir.current.intensity += ((lit ? 1.3 : 1.0) - dir.current.intensity) * k
+    hemi.current.intensity += ((lit ? 1.65 : 1.55) - hemi.current.intensity) * k
+    dir.current.intensity += ((lit ? 1.08 : 1.0) - dir.current.intensity) * k
   })
   return (
     <>
@@ -347,12 +361,12 @@ export default function Library3D({ active, activeBook, lit, sway, compact, redu
   // Deux compositions : étroite (téléphone, portrait) et large (ordinateur, paysage).
   const W = wide ? 7.4 : 3.7
   const L = wide
-    ? { lamp: -3.0, frame: -1.65, plant: 0.3, books: -3.45, globe: 1.3, vase: -2.1, vaseFloor: fA, cube: -3.0, cam: 0.0, pad: 1.2, drone: 2.4 }
-    : { lamp: -1.15, frame: 0.18, plant: 1.32, books: -1.55, globe: 0.95, vase: -0.7, vaseFloor: fA, cube: -1.3, cam: 0.05, pad: 0.78, drone: 1.4 }
+    ? { lamp: -3.0, frame: -1.65, plant: 0.3, books: -3.45, globe: 1.3, vase: -2.1, vaseFloor: fA, cube: -3.0, cam: 0.0, pad: 1.2, drone: 2.4, cd: -0.75, cdFloor: fC }
+    : { lamp: -1.15, frame: 0.18, plant: 1.32, books: -1.55, globe: 0.95, vase: -0.62, vaseFloor: fA, cube: -1.35, cam: 0.05, pad: 0.78, drone: 1.4, cd: -0.98, cdFloor: fA }
   const xs = []
   let cx = L.books
   BOOKS.forEach((b) => { xs.push(cx + b.w / 2); cx += b.w + 0.025 })
-  const hobby = { id: 'hobbies', onHover: setTip, onPick }
+  const hot = { onHover: setTip, onPick }
   return (
     <div className="lib3d" ref={wrap} onPointerMove={move}>
       <Canvas
@@ -387,9 +401,10 @@ export default function Library3D({ active, activeBook, lit, sway, compact, redu
         )}
         <Vase x={L.vase} floor={L.vaseFloor} />
         {!compact && <Cube onHover={setTip} onPick={onPick} reduced={reduced} x={L.cube} />}
-        <Hot {...hobby} label="Photo et vidéo" position={[L.cam, fA, 0.02]} lift={0.02}><Camera /></Hot>
-        <Hot {...hobby} label="Jeux vidéo" position={[L.pad, fA + 0.12, 0.08]} lift={0.02}><Pad /></Hot>
-        <Hot {...hobby} label="Drone FPV" position={[L.drone, fA, 0.02]} lift={0.02}><Drone reduced={reduced} /></Hot>
+        <Hot {...hot} id="camera" label="Photo et vidéo" position={[L.cam, fA, 0.02]} lift={0.02}><Camera /></Hot>
+        <Hot {...hot} id="pad" label="Jeux vidéo" position={[L.pad, fA + 0.12, 0.08]} lift={0.02}><Pad /></Hot>
+        <Hot {...hot} id="drone" label="Drone FPV" position={[L.drone, fA, 0.02]} lift={0.02}><Drone reduced={reduced} /></Hot>
+        <Hot {...hot} id="films" label="Films" position={[L.cd, L.cdFloor, 0.02]} lift={0.03}><Cd /></Hot>
       </Canvas>
       <div className="lib3d__tip" ref={tipEl} style={{ opacity: tip ? 1 : 0 }} aria-hidden="true">{tip}</div>
     </div>

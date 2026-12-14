@@ -62,6 +62,14 @@ function Pop({ onClose, children, label }) {
   )
 }
 
+// Objets « personnels » de la bibliothèque : une fenêtre chacun.
+const OBJECTS = {
+  camera: { t: 'Photo et vidéo', p: ['La photo et la vidéo, je les pratique en cours comme pour le plaisir.', 'Prochain projet : m’acheter mon propre appareil photo.'] },
+  pad: { t: 'Jeux vidéo', p: ['Mes jeux préférés : Hollow Knight et Hollow Knight: Silksong. J’aime aussi beaucoup Sea of Thieves.', 'Et j’aime en bidouiller, du petit jeu web au prototype.'] },
+  drone: { t: 'Drone FPV', p: ['Je fais voler un drone FPV. C’est une passion que je pratique pour le plaisir.'] },
+  films: { t: 'Films', p: ['J’aime beaucoup les films, et j’en ai vu pas mal.'] },
+}
+
 // Bibliothèque plein écran : scène 3D (Library3D) dont chaque objet ouvre une fenêtre ou renvoie vers une section.
 // Une liste de boutons équivalente reste accessible au clavier, et s'affiche seule sans WebGL.
 export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
@@ -92,7 +100,7 @@ export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
   const s = SKILLS[book]
   const kb = [
     ...SKILLS.map((k, i) => [`skill-${i}`, `Livre : ${k.k}`]),
-    ['lamp', lit ? 'Éteindre la lampe' : 'Allumer la lampe'], ['hobbies', 'Photo, jeux vidéo, drone'], ['globe', 'Mon parcours'], ['projets', 'Projets'], ['contact', 'Contact'],
+    ['lamp', lit ? 'Éteindre la lampe' : 'Allumer la lampe'], ['camera', 'Photo et vidéo'], ['pad', 'Jeux vidéo'], ['drone', 'Drone FPV'], ['films', 'Films'], ['globe', 'Mon parcours'], ['projets', 'Projets'], ['contact', 'Contact'],
     ...(compact ? [] : [['tour', 'Visiter mon bureau en 3D']]),
   ]
   return (
@@ -103,7 +111,7 @@ export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
       </div>
       {ok && near && (
         <Suspense fallback={null}>
-          <Library3D active={visible && !pop} activeBook={book} lit={lit} sway={sway} compact={compact} reduced={reduced} onPick={pick} />
+          <Library3D active={visible} activeBook={book} lit={lit} sway={sway} compact={compact} reduced={reduced} onPick={pick} />
         </Suspense>
       )}
       {ok && <p className="lib__hint" aria-hidden="true">Clique sur les objets</p>}
@@ -118,10 +126,10 @@ export function Skills({ onOpen, onTour, onPrefetch, compact, go }) {
           <ul className="sk__tools">{s.tools.map((t) => <li key={t}>{t}</li>)}</ul>
         </Pop>
       )}
-      {pop === 'hobbies' && (
-        <Pop onClose={() => setPop(null)} label="En dehors des cours">
-          <h3 className="sk__k">En dehors des cours</h3>
-          <p className="sk__d lp__txt">{HOBBIES}</p>
+      {OBJECTS[pop] && (
+        <Pop onClose={() => setPop(null)} label={OBJECTS[pop].t}>
+          <h3 className="sk__k">{OBJECTS[pop].t}</h3>
+          {OBJECTS[pop].p.map((t, i) => <p key={i} className="sk__d lp__txt">{t}</p>)}
         </Pop>
       )}
     </section>
