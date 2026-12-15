@@ -123,7 +123,7 @@ export const PROJECTS = [
     tools: ['Premiere Pro', 'Panasonic GH5', 'V-Log'],
     challenges: ['Certains mouvements de caméra ne rendaient pas comme prévu (plan de la cuillère) : angles modifiés.', 'Lumière à équilibrer sans écraser les couleurs ni créer de reflets sur le verre.'],
     skills: ['Étalonnage', 'Montage rythmé', 'Mise en lumière', 'Pré-production et storyboard'],
-    videos: [{ type: 'youtube', id: 'q_ca7AflEmI', title: 'Le Perroquet' }],
+    videos: [{ type: 'youtube', id: 'p3MZTmXOf7Y', title: 'Le Perroquet' }],
   }),
   P('pub-montre', {
     title: 'Publicité — montre connectée de luxe',
