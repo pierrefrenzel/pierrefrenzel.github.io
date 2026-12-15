@@ -50,7 +50,7 @@ export default function Poster({ go, onOpen }) {
         <p>J’aime toucher à tout : web, vidéo, motion, design, jeux. Je cherche un stage polyvalent {INTERNSHIP}.</p>
         <div className="poster__cta">
           <a className="btn btn--lime" href="#projets" onClick={go('projets')}>Voir les projets</a>
-          <a className="btn btn--line" href={CV_PDF} download>Mon CV</a>
+          <a className="btn btn--line" href={CV_PDF} download="CV Pierre Frenzel.pdf">Mon CV</a>
         </div>
       </div>
     </section>

@@ -11,7 +11,7 @@ import { music } from '../state/music'
 
 export const INTERACTIONS = {
   laptop:     { kind: 'screen', anchor: 'Laptop_Camera_Anchor',     size: [0.30, 0.19],   fit: [0.72, 0.92], title: 'Mes projets', marker: 'Laptop_Label_Anchor' },
-  cv:         { kind: 'view',   anchor: 'CV_Camera_Anchor',         size: [0.21, 0.297],  fit: [0.8, 0.9],   title: 'Mon CV', marker: 'CV_Label_Anchor', download: { href: 'cv/CV_FRENZEL_PIERRE.pdf', label: 'Télécharger le CV (PDF)' } },
+  cv:         { kind: 'view',   anchor: 'CV_Camera_Anchor',         size: [0.21, 0.297],  fit: [0.8, 0.9],   title: 'Mon CV', marker: 'CV_Label_Anchor', download: { href: 'cv/CV_FRENZEL_PIERRE.pdf', name: 'CV Pierre Frenzel.pdf', label: 'Télécharger le CV (PDF)' } },
   // Carnet : la caméra cadre la page de droite (celle du formulaire), vue presque à la verticale.
   notebook:   { kind: 'view',   anchor: 'Notebook_Camera_Anchor',   size: [0.15, 0.215],  fit: [0.93, 0.96], title: 'Me contacter', noPanel: true,
                 target_mm: [2, 0, 0], view_dir: [0, -0.2, 1], narrow: { size: [0.30, 0.215], shift: 0.3 }, marker: 'Notebook_Label_Anchor' },

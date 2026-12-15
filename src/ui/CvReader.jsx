@@ -17,7 +17,7 @@ export default function CvReader() {
           </div>
           <div className="cvr__bar" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => setZoom(!zoom)}>{zoom ? 'Ajuster à l’écran' : 'Zoom +'}</button>
-            <a href={`${base}cv/CV_FRENZEL_PIERRE.pdf`} download>Télécharger le PDF</a>
+            <a href={`${base}cv/CV_FRENZEL_PIERRE.pdf`} download="CV Pierre Frenzel.pdf">Télécharger le PDF</a>
             <button onClick={close}>Fermer ×</button>
           </div>
         </>

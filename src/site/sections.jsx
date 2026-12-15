@@ -307,7 +307,7 @@ export function Contact({ onLegal }) {
             <li><a href={`mailto:${CONTACT_INFO.email}`}><small>E-mail</small>{CONTACT_INFO.email}</a></li>
             <li><a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer"><small>LinkedIn</small>pierre-frenzel ↗</a></li>
             <li><a href={GITHUB} target="_blank" rel="noreferrer"><small>GitHub</small>pierrefrenzel ↗</a></li>
-            <li><a href={CV_PDF} download><small>CV, PDF</small>Télécharger mon CV</a></li>
+            <li><a href={CV_PDF} download="CV Pierre Frenzel.pdf"><small>CV, PDF</small>Télécharger mon CV</a></li>
           </ul>
           <form className="ct__form" onSubmit={(e) => e.preventDefault()}>
             <label>Nom<input value={v.name} onChange={set('name')} autoComplete="name" /></label>

@@ -77,7 +77,7 @@ export default function Overlay() {
           {cfg.download ? (
             <>
               {active === 'cv' && <button className="panel__btn" onClick={() => cvReader.open()}>Lire le CV en grand</button>}{' '}
-              <a className="panel__btn" href={`${import.meta.env.BASE_URL}${cfg.download.href}`} download>{cfg.download.label}</a>
+              <a className="panel__btn" href={`${import.meta.env.BASE_URL}${cfg.download.href}`} download={cfg.download.name || true}>{cfg.download.label}</a>
             </>
           ) : (
             <p>Interface à venir.</p>
