@@ -77,7 +77,21 @@ export default function ProjectModal({ p, onClose }) {
           <div className="pm__media">
             <BeforeAfter items={p.compare} />
             {p.videos.map((v, i) => <Video key={i} v={v} />)}
-            {p.images.length > 0 && (
+            {p.images.length > 0 && p.images[0].t && (
+              <section className="works" aria-label="Mes réalisations">
+                <h3 className="ba__h">Mes réalisations</h3>
+                {p.images.map((im, i) => (
+                  <figure key={im.src} className="works__it">
+                    <figcaption className="ba__t">{im.t}</figcaption>
+                    <button onClick={() => setLb(i)} aria-label={`Agrandir : ${im.t}`}>
+                      <img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                    </button>
+                    <p className="ba__cap">{rich(im.cap)}</p>
+                  </figure>
+                ))}
+              </section>
+            )}
+            {p.images.length > 0 && !p.images[0].t && (
               <div className="pm__shots">
                 {p.images.map((im, i) => (
                   <button key={im.src} onClick={() => setLb(i)} aria-label={`Agrandir : ${im.alt}`}>

@@ -386,3 +386,10 @@ html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
 .rv__q { margin: 0 0 10px; font: 700 1.1rem/1.4 var(--text); }
 .rv__pts { margin: 0 0 10px; padding-left: 18px; font-size: 0.95rem; line-height: 1.45; }
 .rv__by { margin: 0; font-size: 0.8rem; font-weight: 700; opacity: 0.8; }
+
+/* Mes réalisations : une image par livrable, avec titre et description */
+.works { margin: 8px 0 22px; }
+.works__it { margin: 0 0 22px; }
+.works__it button { display: block; width: 100%; padding: 10px; border: 2px solid var(--forest); border-radius: 12px; background: #fff; cursor: zoom-in; line-height: 0; margin-bottom: 8px; }
+.works__it img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+.works > .ba__h { margin-bottom: 16px; }
