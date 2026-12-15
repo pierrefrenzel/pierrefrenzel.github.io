@@ -17,7 +17,7 @@ export default function SiteLoader({ value, error, leaving = false, onGone }) {
   return (
     <div className={`sl${leaving ? ' is-leaving' : ''}`} role="status" aria-live="polite" onTransitionEnd={(e) => e.target === e.currentTarget && leaving && (start = 0, onGone?.())}>
       <div className="sl__inner">
-        <div className="sl__mark" style={{ '--bm-delay': `${delay}s` }}><Lockup size={96} animate /></div>
+        <div className="sl__mark" style={{ '--bm-delay': `${delay}s` }}><Lockup animate /></div>
         {error ? (
           <>
             <p className="sl__text">Impossible de charger la scène 3D.</p>

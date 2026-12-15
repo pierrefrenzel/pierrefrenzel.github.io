@@ -14,7 +14,7 @@ export function Mark({ size, animate = false, title }) {
 
 export function Lockup({ size, animate = false, loop = false, word = true }) {
   return (
-    <span className={`bm${loop ? ' bm--loop' : ''}`} style={size ? { '--bm': `${size}px` } : undefined}>
+    <span className={`bm${word ? ' bm--word' : ''}${loop ? ' bm--loop' : ''}`} style={size ? { '--bm': `${size}px` } : undefined}>
       <Mark animate={animate} />
       {word && (
         <span className={`bm-word${animate ? ' bm-anim' : ''}`} aria-hidden="true">

@@ -420,3 +420,12 @@ html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
 @media (max-width: 560px) { .logo .bm { --bm: 38px; } }
 .intro { cursor: pointer; }
 .intro .bm { --bm: clamp(64px, 11vw, 132px); }
+/* Loader : tout grandit avec l'écran (lisible du téléphone au vidéoprojecteur) */
+.sl__inner { width: clamp(280px, 32vw, 720px); }
+.sl__mark { margin-bottom: clamp(22px, 2.6vw, 56px); }
+.sl__mark .bm { --bm: clamp(72px, 7.5vw, 170px); }
+.sl__bar { height: clamp(12px, 1vw, 22px); }
+.sl__text { margin-top: clamp(12px, 1vw, 22px); font-size: clamp(1rem, 1.15vw, 1.6rem); }
+/* Logo complet : on retire les marges internes de l'icône pour que le P et le nom soient réellement centrés */
+.bm--word { gap: 0; }
+.bm--word .bm-mark { margin: 0 calc(var(--bm) * -0.08) 0 calc(var(--bm) * -0.18); }
