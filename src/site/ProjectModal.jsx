@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { rich } from '../utils/rich'
 import { CATEGORY_LABEL } from '../data/projects'
 
 // Les médias ne se chargent qu'au clic : miniature YouTube puis iframe, <video preload="none">, <audio preload="none">.
@@ -43,7 +44,7 @@ function Lightbox({ images, index, onIndex, onClose }) {
   )
 }
 
-const List = ({ title, items }) => items.length > 0 && <section><h3>{title}</h3><ul className="pm__list">{items.map((t, i) => <li key={i}>{t}</li>)}</ul></section>
+const List = ({ title, items }) => items.length > 0 && <section><h3>{title}</h3><ul className="pm__list">{items.map((t, i) => <li key={i}>{rich(t)}</li>)}</ul></section>
 const Chips = ({ title, items }) => items.length > 0 && <section><h3>{title}</h3><ul className="chips">{items.map((t) => <li key={t}>{t}</li>)}</ul></section>
 
 export default function ProjectModal({ p, onClose }) {
@@ -69,7 +70,7 @@ export default function ProjectModal({ p, onClose }) {
         <header className="pm__head">
           <div className="pm__tags">{p.cats.map((c) => <span key={c} className={`tag tag--${c}`}>{CATEGORY_LABEL[c]}</span>)}<small>{p.period}</small></div>
           <h2>{p.title}</h2>
-          <p className="pm__tag">{p.tagline}</p>
+          <p className="pm__tag">{rich(p.tagline)}</p>
         </header>
         <div className={`pm__body pm__body--${p.layout}`}>
           <div className="pm__media">
@@ -85,7 +86,7 @@ export default function ProjectModal({ p, onClose }) {
             )}
           </div>
           <div className="pm__text">
-            {p.intro.map((t, i) => <p key={i}>{t}</p>)}
+            {p.intro.map((t, i) => <p key={i}>{rich(t)}</p>)}
             <List title="Ce que j’ai réalisé" items={p.role} />
             <List title="Difficultés et enseignements" items={p.challenges} />
             <Chips title="Outils" items={p.tools} />

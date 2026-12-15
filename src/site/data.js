@@ -13,7 +13,7 @@ export const GITHUB = 'https://github.com/pierrefrenzel'
 export const JOURNEY = [
   { when: '2022 – 2023', title: 'Baccalauréat général', place: 'Lycée Jean Moulin, Pézenas', text: 'En parallèle : manœuvre en maçonnerie chez Bouhaleb Construction. Monter des murs en pierre, contrôler les aplombs, préparer le mortier.' },
   { when: '2023 – 2024', title: 'BNSSA et PSE2', place: 'Croix Blanche de Béziers', text: 'Surveillant de baignade au camping Captun Lou Village : surveiller, aider, guider, soigner.' },
-  { when: '2025 – 2026', title: 'BUT MMI, 2ᵉ année', place: 'IUT de Béziers', text: 'Marathon MMI : un brief client, quatre jours, vidéos, identité et site. Chef de groupe, teaser et meilleure production audiovisuelle. Puis, d’avril à juin 2026, stage de communication au lycée Les Buissonnets (identité visuelle, print, motion design, site web), où l’équipe me décrit comme le meilleur stagiaire qu’elle ait accueilli.' },
+  { when: '2025 – 2026', title: 'BUT MMI, 2ᵉ année', place: 'IUT de Béziers', text: 'Marathon MMI : un brief client, quatre jours, vidéos, identité et site. Chef de groupe, teaser et meilleure production audiovisuelle. Puis, d’avril à juin 2026, stage de communication au lycée Les Buissonnets (identité visuelle, print, motion design, site web), où l’équipe me décrit comme **le meilleur stagiaire qu’elle ait accueilli**.' },
   { when: 'Automne 2026', title: 'Semestre 5 au Canada', place: 'Cégep de Saint-Jérôme', text: 'BUT MMI, 3ᵉ année. Une autre façon de travailler, en autonomie.', canada: true },
   { when: 'Février – avril 2027', title: 'Semestre 6 et stage', place: 'France', text: 'Je cherche un stage polyvalent du 1er février au 23 avril 2027, où je pourrai toucher à plusieurs métiers du numérique.', next: true },
 ]

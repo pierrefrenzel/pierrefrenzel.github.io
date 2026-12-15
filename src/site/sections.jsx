@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { rich } from '../utils/rich'
 import { gsap, ScrollTrigger } from '../utils/gsap'
 import { BezierEditor, CodeWindow, Keyframes, Timeline, Wireframe } from './widgets'
 import { CONTACT_INFO, GITHUB, BREVETS, INTERESTS, INTERNSHIP, JOURNEY, LANGS } from './data'
@@ -200,7 +201,7 @@ export function Journey() {
               <time>{s.when}</time>
               <h3>{s.title}</h3>
               <p className="jr__place">{s.place}</p>
-              <p className="jr__txt">{s.text}</p>
+              <p className="jr__txt">{rich(s.text)}</p>
             </li>
           ))}
         </ol>

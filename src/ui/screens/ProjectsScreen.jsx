@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { rich, plain } from '../../utils/rich'
 import { PROJECTS, CATEGORIES, CATEGORY_LABEL } from '../../data/projects'
 import { VideoItem, Lightbox } from './Media'
 import './screens.css'
@@ -28,9 +29,9 @@ function Detail({ p, onLightbox }) {
     <div className="pc__text">
       <p className="pc__meta">{CATEGORY_LABEL[p.cats[0]]} · {p.period}</p>
       <h2>{p.title}</h2>
-      <p className="pc__tagline">{p.tagline}</p>
-      {p.intro.map((t, i) => <p key={i}>{t}</p>)}
-      {p.role.length > 0 && <Block title="Ce que j’ai réalisé"><ul className="pc__list">{p.role.map((t, i) => <li key={i}>{t}</li>)}</ul></Block>}
+      <p className="pc__tagline">{rich(p.tagline)}</p>
+      {p.intro.map((t, i) => <p key={i}>{rich(t)}</p>)}
+      {p.role.length > 0 && <Block title="Ce que j’ai réalisé"><ul className="pc__list">{p.role.map((t, i) => <li key={i}>{rich(t)}</li>)}</ul></Block>}
       {p.challenges.length > 0 && <Block title="Difficultés et enseignements"><ul className="pc__list">{p.challenges.map((t, i) => <li key={i}>{t}</li>)}</ul></Block>}
       {p.tools.length > 0 && <Block title="Outils"><Chips items={p.tools} /></Block>}
       {p.skills.length > 0 && <Block title="Compétences"><Chips items={p.skills} /></Block>}
@@ -81,7 +82,7 @@ export default function ProjectsScreen({ reset = false }) {
               <button key={p.id} className="card" onClick={() => openProject(p.id)}>
                 <span className="card__thumb">
                   <img src={p.thumb} alt="" width="800" height="450" loading="lazy" decoding="async" draggable="false" />
-                  <span className="card__over"><span>{p.tagline}</span><b>Ouvrir ›</b></span>
+                  <span className="card__over"><span>{plain(p.tagline)}</span><b>Ouvrir ›</b></span>
                 </span>
                 <span className="card__meta">{CATEGORY_LABEL[p.cats[0]]}</span>
                 <span className="card__name">{p.title}</span>

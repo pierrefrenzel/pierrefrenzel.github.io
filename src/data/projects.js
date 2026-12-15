@@ -31,12 +31,12 @@ export const CATEGORY_LABEL = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.
 export const PROJECTS = [
   P('stage-buissonnets', {
     title: 'Refonte de la communication — Lycée Les Buissonnets',
-    tagline: 'Onze semaines, seul : logo, charte, print, motion design et site WordPress. L’équipe me décrit comme le meilleur stagiaire qu’elle ait accueilli, et mon passage a été relayé par le Midi Libre.',
+    tagline: 'Onze semaines, seul : logo, charte, print, motion design et site WordPress. L’équipe me décrit comme **le meilleur stagiaire qu’elle ait accueilli**, et mon passage a été **relayé par le Midi Libre**.',
     cats: ['design', 'web', 'motion'], layout: 'gallery', cols: 2, period: 'Stage · 7 avril – 19 juin 2026',
     intro: [
       'Stage de fin de deuxième année de BUT MMI au LEAP Les Buissonnets, à Capestang. L’établissement, spécialisé dans les services à la personne, faisait face à une baisse de ses effectifs et à une image vieillissante.',
       'Ma mission : repenser l’ensemble de sa communication visuelle et refondre son site, en autonomie et sans encadrement technique spécialisé.',
-      'L’équipe de l’établissement me décrit comme le meilleur stagiaire qu’elle ait accueilli. Mon passage et le travail accompli ont aussi été relayés dans le Midi Libre (article du 22 juillet 2026, « Les Buissonnets fêtent la réussite des élèves »).',
+      'L’équipe de l’établissement me décrit comme **le meilleur stagiaire qu’elle ait accueilli**. Mon passage et le travail accompli ont aussi été **relayés dans le Midi Libre** (article du 22 juillet 2026, « Les Buissonnets fêtent la réussite des élèves »).',
     ],
     role: [
       'Nouveau logotype (recherches au crayon puis logo final) et charte graphique complète.',
