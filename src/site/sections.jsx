@@ -154,25 +154,42 @@ export function Journey() {
       root.classList.add('is-pinned')
       const dist = () => Math.max(0, tr.scrollWidth - root.clientWidth + 48)
       // Défilement plus long que la distance réelle : le parcours se lit plus lentement.
-      const len = () => (innerWidth < 760 ? dist() * 1.05 + innerHeight * 0.2 : dist() * 1.8 + innerHeight * 0.6)
+      const len = () => (innerWidth < 760 ? dist() * 1.35 + innerHeight * 0.2 : dist() * 1.8 + innerHeight * 0.6)
       const trig = { trigger: root, start: 'top top', end: () => `+=${len()}`, invalidateOnRefresh: true }
       const move = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { ...trig, pin: true, scrub: 0.8, anticipatePin: 1 } })
 
-      // Avion qui traverse la section en diagonale pendant l'étape du Canada.
+      // Avion vers le Canada. Ordinateur : diagonale à travers la section. Mobile (écran en hauteur) : une courbe douce
+      // dans le ciel libre au-dessus du titre, pour ne jamais traverser les cartes ni le texte.
       const plane = root.querySelector('.jr__plane'), trail = root.querySelector('.jr__trail')
-      const A = [0.95, -0.12], B = [0.6, 1.12], fly = { t: 0 }
+      const head = root.querySelector('.jr__h'), fly = { t: 0 }
+      const mob = () => innerWidth < 760
+      const geo = () => {
+        const W = root.clientWidth, H = root.clientHeight
+        if (!mob()) return { W, H, p0: [0.95 * W, -0.12 * H], c: null, p1: [0.6 * W, 1.12 * H] }
+        const top = Math.max(70, head.getBoundingClientRect().top - root.getBoundingClientRect().top)
+        return { W, H, p0: [-0.1 * W, 0.82 * top], c: [0.5 * W, -0.15 * top], p1: [1.1 * W, 0.3 * top] }
+      }
+      const at = (g, t) => {
+        const { p0, c, p1 } = g, u = 1 - t
+        if (!c) return { x: p0[0] + (p1[0] - p0[0]) * t, y: p0[1] + (p1[1] - p0[1]) * t, dx: p1[0] - p0[0], dy: p1[1] - p0[1] }
+        return {
+          x: u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0], y: u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1],
+          dx: 2 * u * (c[0] - p0[0]) + 2 * t * (p1[0] - c[0]), dy: 2 * u * (c[1] - p0[1]) + 2 * t * (p1[1] - c[1]),
+        }
+      }
       const draw = () => {
-        const W = root.clientWidth, H = root.clientHeight, t = fly.t
-        const ang = Math.atan2((B[1] - A[1]) * H, (B[0] - A[0]) * W) * 57.3 + 90
-        gsap.set(plane, { x: W * (A[0] + (B[0] - A[0]) * t), y: H * (A[1] + (B[1] - A[1]) * t), rotate: ang, opacity: t > 0 && t < 1 ? 1 : 0 })
-        const L = Math.hypot((B[0] - A[0]) * W, (B[1] - A[1]) * H)
+        const g = geo(), t = fly.t, q = at(g, t), pc = (x, y) => `${(100 * x) / g.W} ${(100 * y) / g.H}`
+        gsap.set(plane, { x: q.x, y: q.y, rotate: Math.atan2(q.dy, q.dx) * 57.3 + 90, opacity: t > 0 && t < 1 ? 1 : 0 })
+        trail.setAttribute('d', g.c ? `M${pc(...g.p0)} Q${pc(...g.c)} ${pc(...g.p1)}` : `M${pc(...g.p0)} L${pc(...g.p1)}`)
+        let L = 0, prev = at(g, 0)
+        for (let i = 1; i <= 40; i++) { const n = at(g, i / 40); L += Math.hypot(n.x - prev.x, n.y - prev.y); prev = n }
         trail.style.strokeDasharray = `${L} ${L}`
         trail.style.strokeDashoffset = String(L * (1 - t))
         trail.style.opacity = t > 0 ? '1' : '0'
       }
       draw()
       const ca = root.querySelector('.jr__canada')
-      gsap.to(fly, { t: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: ca, containerAnimation: move, start: 'left 85%', end: 'right 25%', scrub: true } })
+      gsap.to(fly, { t: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: ca, containerAnimation: move, start: () => (mob() ? 'left 100%' : 'left 85%'), end: () => (mob() ? 'right 15%' : 'right 25%'), scrub: true, onRefresh: draw } })
       root.querySelectorAll('.jr__leaf').forEach((l, i) => gsap.fromTo(l, { y: -20, rotate: 0 }, { y: 60 + i * 30, rotate: (i % 2 ? -1 : 1) * 120, ease: 'none', scrollTrigger: { trigger: ca, containerAnimation: move, start: 'left 90%', end: 'right 10%', scrub: true } }))
 
       // Les hauteurs au-dessus changent (polices, images, 3D) : on recalcule les positions.
@@ -190,7 +207,7 @@ export function Journey() {
     <section id="parcours" className="journey" ref={ref} aria-labelledby="jr-h">
       <div className="wrap-x"><h2 id="jr-h" className="jr__h">Mon parcours</h2></div>
       <svg className="jr__sky" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <line className="jr__trail" x1="95" y1="-12" x2="60" y2="112" />
+        <path className="jr__trail" d="M95 -12 L60 112" />
       </svg>
       <div className="jr__plane" aria-hidden="true"><Plane /></div>
       <div className="jr__scroller" tabIndex={0} role="region" aria-label="Étapes de mon parcours, défilement horizontal">
