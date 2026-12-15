@@ -393,3 +393,28 @@ html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
 .works__it button { display: block; width: 100%; padding: 10px; border: 2px solid var(--forest); border-radius: 12px; background: #fff; cursor: zoom-in; line-height: 0; margin-bottom: 8px; }
 .works__it img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
 .works > .ba__h { margin-bottom: 16px; }
+
+/* Logo : icône P-curseur + signature, et son animation d'apparition */
+.bm { --bm: 44px; display: inline-flex; align-items: center; gap: calc(var(--bm) * 0.06); color: var(--forest); line-height: 0; }
+.bm-mark { display: block; flex: none; width: var(--bm, 44px); height: var(--bm, 44px); overflow: visible; }
+.bm-word { font: 800 calc(var(--bm) * 0.44) / 0.86 var(--display); letter-spacing: -0.035em; white-space: nowrap; }
+.bm-dot { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.06em; border: max(2px, 0.05em) solid currentColor; border-radius: 50%; background: var(--lime); }
+.bm-ring { opacity: 0; }
+.bm-p, .bm-ring { transform-box: fill-box; transform-origin: center; }
+.bm-cur { transform-box: view-box; transform-origin: 46px 24px; }
+.bm-anim .bm-cur { animation: bm-cur var(--bm-d, 2.6s) cubic-bezier(.6, 0, .2, 1) both; }
+.bm-anim .bm-p { animation: bm-p var(--bm-d, 2.6s) cubic-bezier(.3, 1.5, .5, 1) both; }
+.bm-anim .bm-ring { animation: bm-ring var(--bm-d, 2.6s) ease-out both; }
+.bm-word.bm-anim { animation: bm-word var(--bm-d, 2.6s) cubic-bezier(.2, .8, .2, 1) both; }
+.bm-word.bm-anim .bm-dot { animation: bm-dot var(--bm-d, 2.6s) cubic-bezier(.3, 1.8, .5, 1) both; }
+.bm--loop { --bm-d: 3.4s; }
+.bm--loop .bm-anim .bm-cur, .bm--loop .bm-anim .bm-p, .bm--loop .bm-anim .bm-ring, .bm--loop .bm-word.bm-anim, .bm--loop .bm-word.bm-anim .bm-dot { animation-iteration-count: infinite; }
+@keyframes bm-cur { 0% { transform: translate(70px, 80px) rotate(-12deg); opacity: 0 } 10% { opacity: 1 } 38% { transform: none } 45% { transform: scale(.82) } 52%, 100% { transform: none; opacity: 1 } }
+@keyframes bm-p { 0%, 42% { transform: scale(0) } 60%, 100% { transform: none } }
+@keyframes bm-ring { 0%, 42% { opacity: 0; transform: scale(.4) } 46% { opacity: 1 } 68%, 100% { opacity: 0; transform: scale(2.4) } }
+@keyframes bm-word { 0%, 50% { clip-path: inset(0 100% 0 0); transform: translateX(-6px) } 76%, 100% { clip-path: inset(0 0 0 0); transform: none } }
+@keyframes bm-dot { 0%, 74% { transform: scale(0) } 88%, 100% { transform: none } }
+@media (prefers-reduced-motion: reduce) { .bm-anim .bm-cur, .bm-anim .bm-p, .bm-anim .bm-ring, .bm-word.bm-anim, .bm-word.bm-anim .bm-dot { animation: none; } }
+.logo .bm { --bm: 44px; }
+.sl__mark { display: flex; justify-content: center; margin: 0 auto 26px; }
+@media (max-width: 560px) { .logo .bm { --bm: 38px; } }

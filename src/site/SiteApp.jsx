@@ -7,6 +7,7 @@ import Poster from './Poster'
 import { About, Contact, Journey, ProjectGrid, Skills } from './sections'
 import ProjectModal from './ProjectModal'
 import Legal from './Legal'
+import { Lockup } from './BrandMark'
 
 const load3D = () => import('./Portfolio3D.jsx')
 const Portfolio3D = lazy(load3D)
@@ -49,7 +50,7 @@ export default function SiteApp() {
     <div className="site">
       <a className="skip" href="#projets" onClick={go('projets')}>Aller au contenu</a>
       <a className="logo" href="#accueil" onClick={go('accueil')} aria-label="Pierre Frenzel, accueil">
-        <img src={`${BASE}brand/logo.png`} alt="" width="67" height="51" />
+        <Lockup animate />
       </a>
       <main>
         <Poster go={go} onOpen={setOpen} />

@@ -1,10 +1,12 @@
-// Loader du nouveau site : fond jaune, logo qui sort la tête, barre bleue épaisse. `value` ∈ [0, 1] ; sans valeur = chargement du module.
+import { Lockup } from '../site/BrandMark'
+
+// Loader du nouveau site : fond menthe, logo animé en boucle, barre bleue épaisse. `value` ∈ [0, 1] ; sans valeur = chargement du module.
 export default function SiteLoader({ value, error, leaving = false, onGone }) {
   const pct = Math.round((value ?? 0) * 100)
   return (
     <div className={`sl${leaving ? ' is-leaving' : ''}`} role="status" aria-live="polite" onTransitionEnd={(e) => e.target === e.currentTarget && leaving && onGone?.()}>
       <div className="sl__inner">
-        <img className="sl__logo" src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="Pierre" width="134" height="102" />
+        <div className="sl__mark"><Lockup size={96} animate loop /></div>
         {error ? (
           <>
             <p className="sl__text">Impossible de charger la scène 3D.</p>
