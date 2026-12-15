@@ -707,5 +707,53 @@
    }
   ],
   "posters": {}
+ },
+ "worst-sunday-ever": {
+  "thumb": "projects/worst-sunday-ever/thumb.webp",
+  "images": [
+   {
+    "src": "projects/worst-sunday-ever/img1.webp",
+    "w": 1600,
+    "h": 857,
+    "alt": "Partie à deux en écran partagé : déplacer le tas de bois"
+   },
+   {
+    "src": "projects/worst-sunday-ever/img2.webp",
+    "w": 960,
+    "h": 502,
+    "alt": "Le jardin et la maison dans le prototype"
+   },
+   {
+    "src": "projects/worst-sunday-ever/img3.webp",
+    "w": 960,
+    "h": 502,
+    "alt": "La rue et le garage"
+   },
+   {
+    "src": "projects/worst-sunday-ever/img4.webp",
+    "w": 800,
+    "h": 418,
+    "alt": "Le salon, objectif : rejoindre Papa dans le jardin"
+   },
+   {
+    "src": "projects/worst-sunday-ever/img5.webp",
+    "w": 1071,
+    "h": 629,
+    "alt": "Assis dans le salon, avec l’interface du jeu"
+   },
+   {
+    "src": "projects/worst-sunday-ever/img6.webp",
+    "w": 1122,
+    "h": 796,
+    "alt": "La carte actuelle dans l’éditeur Unity"
+   },
+   {
+    "src": "projects/worst-sunday-ever/img7.webp",
+    "w": 1520,
+    "h": 380,
+    "alt": "Le personnage joueur sous Blender : face, trois quarts, profil et dos"
+   }
+  ],
+  "posters": {}
  }
 }
