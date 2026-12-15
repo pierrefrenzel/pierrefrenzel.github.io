@@ -249,13 +249,13 @@ export const PROJECTS = [
     intro: [
       'Abyss est un jeu vidéo en vue de dessus : on dirige un bateau en pleine mer quand un kraken mal en point surgit et enchaîne les attaques. Le but : survivre, et en venir à bout à coups de torpilles.',
       'Je l’ai réalisé pendant mon semestre 5 au Cégep de Saint-Jérôme, dans le cours Jeu vidéo 3 : un jeu vu de haut, sans gravité, qui mobilise les notions vues en cours.',
+      'Les menus, les boutons et les décors de fond ont été générés par intelligence artificielle.',
     ],
     role: [
       'Un boss piloté par des coroutines : la coroutine principale rythme les attaques et déclenche tour à tour le balayage laser et l’attaque de requins ; les salves de projectiles tirent entre 3 et 5 balles au hasard.',
       'Un bateau qui glisse grâce à une interpolation (lerp), pour ne pas s’arrêter net comme un vrai bateau, et des limites d’écran gérées avec Mathf.Clamp.',
       'Des courants marins pour déstabiliser le joueur : un fond sur deux calques qui défilent et se replacent, et une coroutine qui peut inverser le sens du courant toutes les 3 à 6 secondes.',
       'Les animations du kraken, du laser et des projectiles, réalisées sous Aseprite à partir de ressources OpenGameArt ; l’animation des requins, que les fichiers d’origine ne permettaient pas ; le bateau, dessiné de zéro.',
-      'Les décors de fond et le menu (boutons compris) ont été générés par intelligence artificielle.',
     ],
     tools: ['Unity', 'C#', 'Aseprite'],
     skills: ['Programmation de gameplay', 'Coroutines', 'Animation pixel art', 'Game design'],
