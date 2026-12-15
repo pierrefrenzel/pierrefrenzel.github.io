@@ -8,11 +8,17 @@ export function BeforeAfter({ items }) {
       <h3 className="ba__h">Avant / après</h3>
       {items.map((c) => (
         <figure key={c.t} className="ba__pair">
-          <figcaption><b>{c.t}</b>{c.note && <span> · {rich(c.note)}</span>}</figcaption>
+          <figcaption className="ba__t">{c.t}</figcaption>
           <div className="ba__row">
-            <div className="ba__side"><i>Avant</i><img src={c.before.src} alt={`${c.t}, avant : ${c.before.alt}`} width={c.before.w} height={c.before.h} loading="lazy" decoding="async" /></div>
-            <div className="ba__side ba__side--after"><i>Après</i><img src={c.after.src} alt={`${c.t}, après : ${c.after.alt}`} width={c.after.w} height={c.after.h} loading="lazy" decoding="async" /></div>
+            {[['Avant', c.before, ''], ['Après', c.after, ' ba__side--after']].map(([lab, it, cls]) => (
+              <div key={lab} className={'ba__side' + cls}>
+                <i>{lab}</i>
+                <div className="ba__img"><img src={it.src} alt={`${c.t}, ${lab.toLowerCase()} : ${it.alt}`} width={it.w} height={it.h} loading="lazy" decoding="async" /></div>
+                {it.cap && <p className="ba__cap">{rich(it.cap)}</p>}
+              </div>
+            ))}
           </div>
+          {c.note && <p className="ba__note"><b>Ce qui change :</b> {rich(c.note)}</p>}
         </figure>
       ))}
     </section>
