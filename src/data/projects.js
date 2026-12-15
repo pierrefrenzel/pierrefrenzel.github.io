@@ -237,10 +237,10 @@ export const PROJECTS = [
       'Jeu coopératif à la première personne pour 2 à 4 joueurs, prévu sur PC (Steam), développé sous Unity dans un style low-poly.',
       'Dimanche matin, des frères comptent bien ne rien faire de la journée. Mais Papa a besoin d’aide dans le jardin, « juste cinq minutes ». Ramasser les feuilles, ranger le garage, couper du bois… et à chaque fois qu’on croit avoir fini, il revient avec « un dernier truc ».',
       'C’est un jeu coop « friendslop » : les joueurs sont libres de travailler sérieusement ou de faire n’importe quoi avec les outils, la physique et les ragdolls. Toute la tension vient de la confiance du père, une jauge commune à toute l’équipe. Papa passe régulièrement inspecter le travail : s’il vous surprend à faire des bêtises, la confiance baisse ; si le travail avance, il vous confie du matériel de plus en plus puissant, des outils à main jusqu’aux engins de chantier. Le chat vocal de proximité pousse les joueurs à rester ensemble et crée les meilleurs moments de chaos.',
-      'Je développe ce jeu avec mon petit frère. Les images montrent un prototype jouable dans Unity et le personnage joueur en cours de finalisation dans Blender, pas le rendu final.',
+      'Je développe ce jeu avec mon petit frère, et nous utilisons aussi l’intelligence artificielle dans ce projet personnel. Les images montrent un prototype jouable dans Unity et le personnage joueur en cours de finalisation dans Blender, pas le rendu final.',
     ],
     tools: ['Unity', 'Blender'],
-    skills: ['Game design', 'Développement de jeu', 'Multijoueur', 'Modélisation 3D'],
+    skills: ['Game design', 'Développement de jeu', 'Multijoueur', 'Modélisation 3D', 'Intelligence artificielle'],
   }),
   P('abyss', {
     title: 'Abyss — Survivre face au kraken',
