@@ -237,7 +237,8 @@ html.site-lock { overflow: hidden; }
   .site { font-size: 16px; }
   .logo img { height: 38px; }
   .dock a { padding: 10px 12px; font-size: 0.85rem; }
-  .poster { --fs: 19vw; justify-content: flex-start; min-height: 100svh; padding: max(230px, calc(var(--fs) * 2.05 + 56px)) 5% 100px; }
+  /* La taille du nom dépend aussi de la hauteur visible (barres du navigateur, encoche) : les boutons restent au-dessus de la barre du bas. */
+  .poster { --fs: max(50px, min(19vw, calc((100svh - 420px - env(safe-area-inset-bottom)) / 3.65))); justify-content: flex-start; min-height: 100svh; padding: calc(var(--fs) * 2.05 + 56px) 5% 100px; }
   .poster__tag { top: 26px; right: 5%; max-width: 60%; font-size: 0.68rem; text-align: right; }
   .poster__skills { letter-spacing: 0.16em; font-size: 0.72rem; }
   .w--wire { right: calc(var(--fs) * -0.2); top: calc(var(--fs) * -1.72); width: calc(var(--fs) * 1.6); }
