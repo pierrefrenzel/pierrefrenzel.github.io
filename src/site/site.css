@@ -434,9 +434,9 @@ html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
 @media (min-width: 901px) {
   :root { --nav-h: clamp(60px, 3.4vw, 120px); }
   html { scroll-padding-top: var(--nav-h); }
-  .dock { top: 0; bottom: auto; height: var(--nav-h); padding: 0 clamp(16px, 2vw, 40px); justify-content: center; gap: clamp(4px, 0.8vw, 20px); border-top: 0; border-bottom: 2px solid var(--lime); }
+  .dock { top: 0; bottom: auto; height: var(--nav-h); padding: 0 clamp(16px, 2vw, 40px); justify-content: flex-end; gap: clamp(4px, 0.6vw, 14px); border-top: 0; border-bottom: 2px solid var(--lime); }
   .dock a, .dock__3d { padding: 0.55em 1.1em; font-size: clamp(0.95rem, 0.75vw, 1.7rem); }
-  .dock__3d { position: absolute; right: clamp(16px, 2vw, 40px); top: 50%; translate: 0 -50%; margin: 0; }
+  .dock__3d { margin-left: clamp(6px, 0.8vw, 20px); }
   .logo { position: fixed; top: calc(var(--nav-h) * 0.16); left: clamp(16px, 2vw, 40px); z-index: 51; }
   .logo .bm { --bm: calc(var(--nav-h) * 0.68); color: var(--cream); }
   .logo .bm-cur { stroke: var(--forest); }
