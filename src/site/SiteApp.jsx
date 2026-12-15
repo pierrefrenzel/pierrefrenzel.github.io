@@ -13,7 +13,25 @@ const load3D = () => import('./Portfolio3D.jsx')
 const Portfolio3D = lazy(load3D)
 const BASE = import.meta.env.BASE_URL
 
+// Écran d'ouverture : le logo s'anime une fois, puis l'écran s'efface (clic ou touche pour passer).
+function Intro({ onDone }) {
+  const [leaving, setLeaving] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setLeaving(true), 2400)
+    const skip = () => setLeaving(true)
+    window.addEventListener('keydown', skip)
+    return () => { clearTimeout(t); window.removeEventListener('keydown', skip) }
+  }, [])
+  return (
+    <div className={`sl intro${leaving ? ' is-leaving' : ''}`} aria-hidden="true" onClick={() => setLeaving(true)}
+      onTransitionEnd={(e) => e.target === e.currentTarget && leaving && onDone()}>
+      <Lockup animate />
+    </div>
+  )
+}
+
 export default function SiteApp() {
+  const [intro, setIntro] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [tour, setTour] = useState(false)
   const [legal, setLegal] = useState(false)
   const [open, setOpen] = useState(null)
@@ -50,7 +68,7 @@ export default function SiteApp() {
     <div className="site">
       <a className="skip" href="#projets" onClick={go('projets')}>Aller au contenu</a>
       <a className="logo" href="#accueil" onClick={go('accueil')} aria-label="Pierre Frenzel, accueil">
-        <Lockup animate />
+        <Lockup word={false} />
       </a>
       <main>
         <Poster go={go} onOpen={setOpen} />
@@ -68,6 +86,7 @@ export default function SiteApp() {
       </nav>
       {project && <ProjectModal p={project} onClose={() => setOpen(null)} />}
       {legal && <Legal onClose={() => setLegal(false)} />}
+      {intro && <Intro onDone={() => setIntro(false)} />}
     </div>
   )
 }

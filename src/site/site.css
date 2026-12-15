@@ -418,3 +418,5 @@ html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
 .logo .bm { --bm: 44px; }
 .sl__mark { display: flex; justify-content: center; margin: 0 auto 26px; }
 @media (max-width: 560px) { .logo .bm { --bm: 38px; } }
+.intro { cursor: pointer; }
+.intro .bm { --bm: clamp(64px, 11vw, 132px); }
