@@ -677,5 +677,35 @@
    }
   ],
   "posters": {}
+ },
+ "abyss": {
+  "thumb": "projects/abyss/thumb.webp",
+  "images": [
+   {
+    "src": "projects/abyss/img1.webp",
+    "w": 1600,
+    "h": 775,
+    "alt": "Le bateau touché par le laser du kraken, avec les bouées de vie et le chrono"
+   },
+   {
+    "src": "projects/abyss/img2.webp",
+    "w": 1600,
+    "h": 959,
+    "alt": "Le menu du jeu dans l’éditeur Unity"
+   },
+   {
+    "src": "projects/abyss/img3.webp",
+    "w": 1600,
+    "h": 963,
+    "alt": "Le fond de la scène qui se déplace pour simuler les courants, dans Unity"
+   },
+   {
+    "src": "projects/abyss/img4.webp",
+    "w": 337,
+    "h": 175,
+    "alt": "Les calques du fond : océan au milieu, à gauche et à droite, chacun avec courants et profondeur"
+   }
+  ],
+  "posters": {}
  }
 }

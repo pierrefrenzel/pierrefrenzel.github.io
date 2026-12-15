@@ -229,6 +229,25 @@ export const PROJECTS = [
     videos: [{ type: 'local', file: 'phaserverse.mp4', poster: 'phaserverse', title: 'Démonstration' }],
     docs: [{ label: 'Rapport du projet (PDF)', file: 'rapport-phaserverse.pdf' }],
   }),
+  P('abyss', {
+    title: 'Abyss — Survivre face au kraken',
+    tagline: 'Un jeu Unity en vue de dessus : un bateau, une mer agitée et un kraken qui enchaîne les attaques.',
+    cats: ['game'], layout: 'game', period: 'Semestre 5 · Cégep de Saint-Jérôme · cours Jeu vidéo 3',
+    intro: [
+      'Abyss est un jeu vidéo en vue de dessus : on dirige un bateau en pleine mer quand un kraken mal en point surgit et enchaîne les attaques. Le but : survivre, et en venir à bout à coups de torpilles.',
+      'Je l’ai réalisé pendant mon semestre 5 au Cégep de Saint-Jérôme, dans le cours Jeu vidéo 3 : un jeu vu de haut, sans gravité, qui mobilise les notions vues en cours.',
+    ],
+    role: [
+      'Un boss piloté par des coroutines : la coroutine principale rythme les attaques et déclenche tour à tour le balayage laser et l’attaque de requins ; les salves de projectiles tirent entre 3 et 5 balles au hasard.',
+      'Un bateau qui glisse grâce à une interpolation (lerp), pour ne pas s’arrêter net comme un vrai bateau, et des limites d’écran gérées avec Mathf.Clamp.',
+      'Des courants marins pour déstabiliser le joueur : un fond sur deux calques qui défilent et se replacent, et une coroutine qui peut inverser le sens du courant toutes les 3 à 6 secondes.',
+      'Les animations du kraken, du laser et des projectiles, réalisées sous Aseprite à partir de ressources OpenGameArt ; l’animation des requins, que les fichiers d’origine ne permettaient pas ; le bateau, dessiné de zéro.',
+      'Les décors de fond et le menu (boutons compris) ont été générés par intelligence artificielle.',
+    ],
+    tools: ['Unity', 'C#', 'Aseprite'],
+    skills: ['Programmation de gameplay', 'Coroutines', 'Animation pixel art', 'Game design'],
+    videos: [{ type: 'youtube', id: 'N5-dwqTWKL8', title: 'Démo du jeu' }],
+  }),
   P('trench-hero', {
     title: 'Trench Hero',
     tagline: 'Un jeu de tir 2D en vagues, pensé pour tourner sur une borne d’arcade.',
