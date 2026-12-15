@@ -248,7 +248,7 @@ export const PROJECTS = [
     cats: ['game'], layout: 'game', period: 'Semestre 5 · Cégep de Saint-Jérôme · cours Jeu vidéo 3',
     intro: [
       'Abyss est un jeu vidéo en vue de dessus : on dirige un bateau en pleine mer quand un kraken mal en point surgit et enchaîne les attaques. Le but : survivre, et en venir à bout à coups de torpilles.',
-      'Je l’ai réalisé pendant mon semestre 5 au Cégep de Saint-Jérôme, dans le cours Jeu vidéo 3 : un jeu vu de haut, sans gravité, qui mobilise les notions vues en cours.',
+      'Je l’ai réalisé seul, pendant mon semestre 5 au Cégep de Saint-Jérôme, dans le cours Jeu vidéo 3 : un jeu vu de haut, sans gravité, qui mobilise les notions vues en cours.',
       'Les menus, les boutons et les décors de fond ont été générés par intelligence artificielle.',
     ],
     role: [
