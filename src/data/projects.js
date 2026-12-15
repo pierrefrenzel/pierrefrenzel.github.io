@@ -15,6 +15,7 @@ const P = (id, d) => {
     images: m.images.map((i) => ({ ...i, src: abs(i.src) })),
     videos: (d.videos || []).map((v) => (v.type === 'youtube' ? v : { ...v, src: abs(`projects/${id}/${v.file}`), poster: v.poster ? abs(m.posters[v.poster] || v.poster) : undefined })),
     docs: (d.docs || []).map((x) => ({ ...x, href: abs(`projects/${id}/${x.file}`) })),
+    compare: (d.compare || []).map((c) => ({ ...c, before: { ...c.before, src: abs(`projects/${id}/${c.before.src}`) }, after: { ...c.after, src: abs(`projects/${id}/${c.after.src}`) } })),
   }
 }
 
@@ -38,6 +39,21 @@ export const PROJECTS = [
       'Ma mission : repenser l’ensemble de sa communication visuelle et refondre son site, en autonomie et sans encadrement technique spécialisé.',
       'L’équipe de l’établissement me décrit comme **le meilleur stagiaire qu’elle ait accueilli**. Mon passage et le travail accompli ont aussi été **relayés dans le Midi Libre** (article du 22 juillet 2026, « Les Buissonnets fêtent la réussite des élèves »).',
     ],
+    review: {
+      score: '9,5 / 10',
+      scoreNote: 'moyenne des 11 critères de la fiche d’évaluation de l’entreprise',
+      text: 'C’est un stagiaire très fiable, force de proposition, que nous recommandons vivement pour la suite de son parcours.',
+      points: ['Attitude professionnelle exemplaire, ponctuel, impliqué et très autonome.', 'Autonomie d’un vrai professionnel avec la rigueur de tenir les délais demandés.', 'Productions de grande qualité, directement exploitables.'],
+      by: 'Fiche d’évaluation signée par le LEAP Les Buissonnets, 19 juin 2026',
+    },
+    compare: [
+      { t: 'Logo', note: 'plusieurs logos utilisés en même temps, remplacés par **un logotype unique**.', before: { src: 'ba-logo-avant.webp', w: 580, h: 733, alt: 'quatre anciens logos différents' }, after: { src: 'img3.webp', w: 283, h: 392, alt: 'le nouveau logotype' } },
+      { t: 'Flyer des portes ouvertes', note: 'l’ancien document Word remplacé par une création qui reprend le paysage et la collégiale.', before: { src: 'ba-flyer-avant.webp', w: 501, h: 698, alt: 'ancien flyer' }, after: { src: 'ba-flyer-apres.webp', w: 613, h: 859, alt: 'nouveau flyer 2026' } },
+      { t: 'Plaquette du collège', note: 'plusieurs flyers hétérogènes regroupés dans une plaquette claire.', before: { src: 'ba-plaquette-avant.webp', w: 576, h: 432, alt: 'anciennes plaquettes imprimées' }, after: { src: 'ba-plaquette-apres.webp', w: 307, h: 430, alt: 'nouvelle plaquette du collège' } },
+      { t: 'Catalogue des formations', note: 'refait de zéro.', before: { src: 'ba-catalogue-avant.webp', w: 429, h: 605, alt: 'ancienne couverture du catalogue' }, after: { src: 'ba-catalogue-apres.webp', w: 298, h: 421, alt: 'nouvelle couverture du catalogue' } },
+      { t: 'Bannières des formations', note: 'une même charte pour toutes les filières.', before: { src: 'ba-bannieres-avant.webp', w: 900, h: 963, alt: 'anciennes bannières' }, after: { src: 'ba-bannieres-apres.webp', w: 900, h: 380, alt: 'nouvelles bannières' } },
+      { t: 'Site internet', note: 'site WordPress **rebâti de zéro**, responsive, avec mentions légales et référencement.', before: { src: 'ba-site-avant.webp', w: 576, h: 346, alt: 'page d’accueil de l’ancien site' }, after: { src: 'ba-site-apres.webp', w: 574, h: 301, alt: 'page d’accueil du nouveau site' } },
+    ],
     role: [
       'Nouveau logotype (recherches au crayon puis logo final) et charte graphique complète.',
       'Flyers des journées portes ouvertes, plaquette du collège (3 pages), plaquette du lycée (4 pages), catalogue des formations refait de zéro, bannières.',
@@ -52,7 +68,7 @@ export const PROJECTS = [
     ],
     skills: ['Direction artistique', 'Identité visuelle', 'Print', 'Motion design', 'WordPress & SEO', 'Gestion de projet', 'Relation client'],
     links: [{ label: 'Site des Buissonnets', url: 'https://www.lesbuissonnets-capestang.org/' }, { label: 'Article du Midi Libre', url: 'https://www.midilibre.fr/2026/07/22/les-buissonnets-fetent-la-reussite-des-eleves-13478343.php' }],
-    videos: [{ type: 'local', file: 'taxe.mp4', poster: 'taxe', title: 'Animation sur la taxe d’apprentissage' }],
+    videos: [{ type: 'local', file: 'taxe.mp4', poster: 'taxe', title: 'Animation sur la taxe d’apprentissage' }, { type: 'youtube', id: '8fxYZtIVegk', title: 'Avant : visite de l’ancien site internet' }],
   }),
   P('marathon-mmi-2025', {
     title: 'Marathon MMI 2025 — Prix de la meilleure production audiovisuelle',

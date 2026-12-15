@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { rich } from '../utils/rich'
+import { BeforeAfter, Review } from './Extras'
 import { CATEGORY_LABEL } from '../data/projects'
 
 // Les médias ne se chargent qu'au clic : miniature YouTube puis iframe, <video preload="none">, <audio preload="none">.
@@ -74,6 +75,7 @@ export default function ProjectModal({ p, onClose }) {
         </header>
         <div className={`pm__body pm__body--${p.layout}`}>
           <div className="pm__media">
+            <BeforeAfter items={p.compare} />
             {p.videos.map((v, i) => <Video key={i} v={v} />)}
             {p.images.length > 0 && (
               <div className="pm__shots">
@@ -87,6 +89,7 @@ export default function ProjectModal({ p, onClose }) {
           </div>
           <div className="pm__text">
             {p.intro.map((t, i) => <p key={i}>{rich(t)}</p>)}
+            <Review r={p.review} />
             <List title="Ce que j’ai réalisé" items={p.role} />
             <List title="Difficultés et enseignements" items={p.challenges} />
             <Chips title="Outils" items={p.tools} />

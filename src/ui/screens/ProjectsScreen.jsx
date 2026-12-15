@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { rich, plain } from '../../utils/rich'
+import { BeforeAfter, Review } from '../../site/Extras'
 import { PROJECTS, CATEGORIES, CATEGORY_LABEL } from '../../data/projects'
 import { VideoItem, Lightbox } from './Media'
 import './screens.css'
@@ -31,6 +32,8 @@ function Detail({ p, onLightbox }) {
       <h2>{p.title}</h2>
       <p className="pc__tagline">{rich(p.tagline)}</p>
       {p.intro.map((t, i) => <p key={i}>{rich(t)}</p>)}
+      <Review r={p.review} />
+      <BeforeAfter items={p.compare} />
       {p.role.length > 0 && <Block title="Ce que j’ai réalisé"><ul className="pc__list">{p.role.map((t, i) => <li key={i}>{rich(t)}</li>)}</ul></Block>}
       {p.challenges.length > 0 && <Block title="Difficultés et enseignements"><ul className="pc__list">{p.challenges.map((t, i) => <li key={i}>{t}</li>)}</ul></Block>}
       {p.tools.length > 0 && <Block title="Outils"><Chips items={p.tools} /></Block>}
