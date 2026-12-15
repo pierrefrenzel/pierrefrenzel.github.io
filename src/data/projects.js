@@ -239,6 +239,10 @@ export const PROJECTS = [
       'C’est un jeu coop « friendslop » : les joueurs sont libres de travailler sérieusement ou de faire n’importe quoi avec les outils, la physique et les ragdolls. Toute la tension vient de la confiance du père, une jauge commune à toute l’équipe. Papa passe régulièrement inspecter le travail : s’il vous surprend à faire des bêtises, la confiance baisse ; si le travail avance, il vous confie du matériel de plus en plus puissant, des outils à main jusqu’aux engins de chantier. Le chat vocal de proximité pousse les joueurs à rester ensemble et crée les meilleurs moments de chaos.',
       'Je développe ce jeu avec mon petit frère, et nous utilisons aussi l’intelligence artificielle dans ce projet personnel. Les images montrent un prototype jouable dans Unity et le personnage joueur en cours de finalisation dans Blender, pas le rendu final.',
     ],
+    role: [
+      'Pour l’instant, je suis le seul à coder et à travailler sur le projet, sous Unity et Blender.',
+      'Mon petit frère a surtout participé au game design et à la réflexion autour du concept ; il est prévu qu’il travaille davantage avec moi sur le jeu.',
+    ],
     tools: ['Unity', 'Blender'],
     skills: ['Game design', 'Développement de jeu', 'Multijoueur', 'Modélisation 3D', 'Intelligence artificielle'],
   }),
