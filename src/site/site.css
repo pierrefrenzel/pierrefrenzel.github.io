@@ -429,3 +429,19 @@ html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
 /* Logo complet : on retire les marges internes de l'icône pour que le P et le nom soient réellement centrés */
 .bm--word { gap: 0; }
 .bm--word .bm-mark { margin: 0 calc(var(--bm) * -0.08) 0 calc(var(--bm) * -0.18); }
+
+/* Ordinateur : la barre de navigation passe en haut (sur téléphone et tablette en portrait, elle reste en bas, à portée du pouce) */
+@media (min-width: 901px) {
+  :root { --nav-h: clamp(60px, 3.4vw, 120px); }
+  html { scroll-padding-top: var(--nav-h); }
+  .dock { top: 0; bottom: auto; height: var(--nav-h); padding: 0 clamp(16px, 2vw, 40px); justify-content: center; gap: clamp(4px, 0.8vw, 20px); border-top: 0; border-bottom: 2px solid var(--lime); }
+  .dock a, .dock__3d { padding: 0.55em 1.1em; font-size: clamp(0.95rem, 0.75vw, 1.7rem); }
+  .dock__3d { position: absolute; right: clamp(16px, 2vw, 40px); top: 50%; translate: 0 -50%; margin: 0; }
+  .logo { position: fixed; top: calc(var(--nav-h) * 0.16); left: clamp(16px, 2vw, 40px); z-index: 51; }
+  .logo .bm { --bm: calc(var(--nav-h) * 0.68); color: var(--cream); }
+  .logo .bm-cur { stroke: var(--forest); }
+  .poster { padding-top: calc(var(--fs) * 0.42 + 62px + var(--nav-h) - 16px); padding-bottom: 48px; }
+  .poster__tag { top: calc(var(--nav-h) + 22px); }
+  .journey.is-pinned { padding: calc(var(--nav-h) + 40px) 0 40px; }
+  .contact { padding-bottom: clamp(60px, 10vh, 120px); }
+}
