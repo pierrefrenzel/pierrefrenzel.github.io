@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import SiteLoader from './SiteLoader'
+import SiteLoader, { LOGO_MS, loaderElapsed } from './SiteLoader'
 
 // Loader de la visite 3D : progression réelle (octets GLB + HDR) lissée à l'écran, puis fondu quand la scène est prête.
 export default function Loader({ progress, ready, error, onReveal }) {
@@ -18,7 +18,8 @@ export default function Loader({ progress, ready, error, onReveal }) {
       shown.current += (target.current - shown.current) * 0.12
       if (target.current - shown.current < 0.001) shown.current = target.current
       setValue(shown.current)
-      if (shown.current >= 1) return setLeaving(true)
+      // On attend aussi la fin de l'animation du logo avant de révéler la scène.
+      if (shown.current >= 1 && loaderElapsed() >= LOGO_MS) return setLeaving(true)
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)

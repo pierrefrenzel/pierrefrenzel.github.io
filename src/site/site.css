@@ -402,11 +402,11 @@ html body .back { top: calc(max(18px, env(safe-area-inset-top)) + 52px); }
 .bm-ring { opacity: 0; }
 .bm-p, .bm-ring { transform-box: fill-box; transform-origin: center; }
 .bm-cur { transform-box: view-box; transform-origin: 46px 24px; }
-.bm-anim .bm-cur { animation: bm-cur var(--bm-d, 2.6s) cubic-bezier(.6, 0, .2, 1) both; }
-.bm-anim .bm-p { animation: bm-p var(--bm-d, 2.6s) cubic-bezier(.3, 1.5, .5, 1) both; }
-.bm-anim .bm-ring { animation: bm-ring var(--bm-d, 2.6s) ease-out both; }
-.bm-word.bm-anim { animation: bm-word var(--bm-d, 2.6s) cubic-bezier(.2, .8, .2, 1) both; }
-.bm-word.bm-anim .bm-dot { animation: bm-dot var(--bm-d, 2.6s) cubic-bezier(.3, 1.8, .5, 1) both; }
+.bm-anim .bm-cur { animation: bm-cur var(--bm-d, 2.6s) cubic-bezier(.6, 0, .2, 1) var(--bm-delay, 0s) both; }
+.bm-anim .bm-p { animation: bm-p var(--bm-d, 2.6s) cubic-bezier(.3, 1.5, .5, 1) var(--bm-delay, 0s) both; }
+.bm-anim .bm-ring { animation: bm-ring var(--bm-d, 2.6s) ease-out var(--bm-delay, 0s) both; }
+.bm-word.bm-anim { animation: bm-word var(--bm-d, 2.6s) cubic-bezier(.2, .8, .2, 1) var(--bm-delay, 0s) both; }
+.bm-word.bm-anim .bm-dot { animation: bm-dot var(--bm-d, 2.6s) cubic-bezier(.3, 1.8, .5, 1) var(--bm-delay, 0s) both; }
 .bm--loop { --bm-d: 3.4s; }
 .bm--loop .bm-anim .bm-cur, .bm--loop .bm-anim .bm-p, .bm--loop .bm-anim .bm-ring, .bm--loop .bm-word.bm-anim, .bm--loop .bm-word.bm-anim .bm-dot { animation-iteration-count: infinite; }
 @keyframes bm-cur { 0% { transform: translate(70px, 80px) rotate(-12deg); opacity: 0 } 10% { opacity: 1 } 38% { transform: none } 45% { transform: scale(.82) } 52%, 100% { transform: none; opacity: 1 } }
